@@ -13,3 +13,6 @@ It includes the following:
     -   example docker-compose and instructions to build and run deployment docker containers
 
 
+## Containers on Windows
+For details on developing with containers on Windows, follow the instructions in the following document:
+[Developing with Containers on Windows](0-developing-with-containers-windows.md)
