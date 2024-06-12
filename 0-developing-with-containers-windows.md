@@ -9,10 +9,10 @@ To complete the tasks described in this appendix, you require administrator acce
 
 Topics in this section include:
 
-[Installing WSL2](1-installing-wsl-windows.md)
+[Installing WSL2](1-installing-wsl-windows)
 
-[Installing Docker on WSL2 ](2-installing-docker-on-wsl-windows.md)
+[Installing Docker on WSL2 ](2-installing-docker-on-wsl-windows)
 
-[Installing Git on WSL2](3-installing-git-on-wsl-windows.md)
+[Installing Git on WSL2](3-installing-git-on-wsl-windows)
 
-[Installing WSL2 extension for vscode](4-vscode-with-wsl-windows.md)
+[Installing WSL2 extension for vscode](4-vscode-with-wsl-windows)
