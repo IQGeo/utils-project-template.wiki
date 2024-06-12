@@ -1,5 +1,3 @@
-# Installing WSL2 (Windows)
-
 Installing Ubuntu using Windows Subsystem for Linux:
 
 **Note:** Do not try to piggyback on docker-desktop, install a new wsl2 distribution.

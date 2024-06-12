@@ -15,4 +15,4 @@ It includes the following:
 
 ## Containers on Windows
 For details on developing with containers on Windows, follow the instructions in the following document:
-[Developing with Containers on Windows](0-developing-with-containers-windows)
+[Developing with Containers on Windows](Developing-with-containers-on-Windows)

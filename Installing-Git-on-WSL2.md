@@ -1,5 +1,3 @@
-# Installing Git on WSL2
-
 Our goal is to have our source code deployed within the WSL2 virtual environment, and not on our host file system.  Installing Git on WSL2 will give us the tools we need within the WSL2 terminal. Additionally with GUI Apps support, we can also use GitKraken from within WSL2.
 
 ## Installing Git

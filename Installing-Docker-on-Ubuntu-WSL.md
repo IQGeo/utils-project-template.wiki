@@ -1,5 +1,3 @@
-# Installing Docker on Ubuntu WSL
-
 Installing and running applications within the Windows Windows Subsystem for Linux will greatly improve performance of file system operations.
 
 
