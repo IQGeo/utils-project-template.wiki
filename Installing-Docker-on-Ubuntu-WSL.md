@@ -11,9 +11,10 @@ Installing and running applications within the Windows Windows Subsystem for Lin
 
    `sudo apt-get install apt-transport-https ca-certificates curl gnupg-agent software-properties-common`
 
-4. Add the Docker GPG key by running the following command:
+4. Add the Docker GPG key by running the following commands:
 
    `curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -`
+
    `curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/docker.gpg`
 
 5. Add the Docker repository to your apt sources list by running the following command:
