@@ -33,7 +33,7 @@ Installing and running applications within the Windows Windows Subsystem for Lin
 
    `sudo update-alternatives --config iptables`
 
-   enter 1 to sleect iptables-legacy.
+   enter 1 to select iptables-legacy.
 
 ## Verify that Docker is insalled correctly.
 
