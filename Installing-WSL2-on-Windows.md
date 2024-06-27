@@ -21,7 +21,7 @@ Installing Ubuntu using Windows Subsystem for Linux:
 1. Search for "Ubuntu" in the Microsoft Store and select "Ubuntu" from the search results.
 2. Click the "Get" button to download and install Ubuntu on your computer. This step requires administrator access.
 3. Once Ubuntu is installed, open the Start menu and search for "Ubuntu" to launch it.
-4. The first time you launch Ubuntu, you will be prompted to create a new username and password. Record the credentials in your vault as you won't be able to use privilaged commands without.
+4. The first time you launch Ubuntu, you will be prompted to create a new username and password. Record the credentials in your vault as you won't be able to use privileged commands without.
 
 ## Verify installation is correct
 
