@@ -24,7 +24,7 @@ When working with Git we want to keep the repositories in the linux file system,
 
 ### Enable GUI Apps for WSL2
 
-To insall GitKraken on your distro you will need to enable GUI Apps for WSL2.  This is included in the latest version of WSL2, if you already have WSL2 installed you can updated with the following commands from an elevated command prompt.
+To install GitKraken on your distro you will need to enable GUI Apps for WSL2.  This is included in the latest version of WSL2, if you already have WSL2 installed you can update it with the following commands from an elevated command prompt.
 
 1. Enter the WSL update command
 
@@ -36,7 +36,7 @@ To insall GitKraken on your distro you will need to enable GUI Apps for WSL2.  T
 
 ### Installing GitKraken
 
-Once you have GUI support for WSL2 install GitKraken from your WSL2 terminal, as per distro. The following instructions are for Ubuntu 22.04
+Once you have GUI support for WSL2, install GitKraken from your WSL2 terminal, as per distro. The following instructions are for Ubuntu 22.04
 
 1. Download GitKraken debian package from https://www.gitkraken.com/download
 
@@ -54,4 +54,4 @@ Once you have GUI support for WSL2 install GitKraken from your WSL2 terminal, as
 
     `gitkraken`
 
-When working with Git we want to keep the repositories in the linux file system, such as **/home/<user>**.  Don't checkout or work with files in a windows mount, such as **/mnt/c/Users/<user>**.  Check that the GitKraken GUI is accessing the Linux filesystem.
+When working with Git we want to keep the repositories in the Linux file system, such as **/home/<user>**.  Don't checkout or work with files in a Windows mount, such as **/mnt/c/Users/<user>**.  Check that the GitKraken GUI is accessing the Linux filesystem.
