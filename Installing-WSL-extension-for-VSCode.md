@@ -1,4 +1,4 @@
-Using the WSL extension we will be able use WSL terminals, and connect VSCode to the WSL file system.
+Using the WSL extension we will be able to use WSL terminals, and connect VSCode to the WSL file system.
 
 1. Install WSL from Extensions.  Search for "WSL" and select the extension provided by Microsoft.
 
