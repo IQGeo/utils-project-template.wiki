@@ -37,12 +37,12 @@ You should see an entry for your chosen distribution. Ensure that your entry is 
 You may find that you can not access remote services from within wsl2.  By default WSL2 generates /etc/resolv.conf.  You can disable this option adding the following to /etc/wsl.conf in your wsl2 distribution.  Create /etc/wsl.conf if it doesn't already exist. After making the change to /etc/wsl.conf, you should not be required to fix resolv.conf each time wsl2 starts.
 
 1. Disable generate resolv.conf
-
 ```
 [network]
 generateResolvConf=false
 ```
 
 2. Add google DNS to resolv.conf
-
-   `echo "nameserver 8.8.8.8" | sudo tee /etc/resolv.conf > /dev/null`
+```
+echo "nameserver 8.8.8.8" | sudo tee /etc/resolv.conf > /dev/null
+```
