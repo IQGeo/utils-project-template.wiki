@@ -38,8 +38,10 @@ You may find that you can not access remote services from within wsl2.  By defau
 
 1. Disable generate resolv.conf
 
-   `[network]
-   generateResolvConf=false`
+```
+[network]
+generateResolvConf=false
+```
 
 2. Add google DNS to resolv.conf
 
