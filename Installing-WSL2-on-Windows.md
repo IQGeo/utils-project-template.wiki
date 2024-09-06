@@ -44,7 +44,7 @@ By default WSL2 generates /etc/resolv.conf, removing any entries you may have cr
 generateResolvConf=false
 ```
 
-2. Add google DNS to resolv.conf
+2. Add google DNS to **/etc/resolv.conf**
 ```
 echo "nameserver 8.8.8.8" | sudo tee /etc/resolv.conf > /dev/null
 ```
