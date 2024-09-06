@@ -36,7 +36,7 @@ You should see an entry for your chosen distribution. Ensure that your entry is 
 
 You may find that you can not access remote services from within wsl2. This can be fixed by adding a DNS record to **/etc/resolv.conf**, see step 2.
 
-By default WSL2 generates /etc/resolv.conf, removing any entries you may have created.  You can disable this option adding the following to **/etc/wsl.conf** in your wsl2 distribution.  Create **/etc/wsl.conf** if it doesn't already exist. After making the change to /etc/wsl.conf, you should not be required to fix resolv.conf each time wsl2 starts.
+By default WSL2 generates /etc/resolv.conf, removing any entries you may have created.  You can disable this option adding the following to **/etc/wsl.conf** in your wsl2 distribution.  Create **/etc/wsl.conf** if it doesn't already exist. After making the change to /etc/wsl.conf, you _should_ not be required to fix /etc/resolv.conf each time wsl2 starts. Unfortunately, I've found my mileage varies, so I keeo the 2nd command to handy.
 
 1. Edit **/etc/wsl.conf** to disable generate resolv.conf, create this file if it's not present
 ```
