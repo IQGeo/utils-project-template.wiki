@@ -46,3 +46,15 @@ Installing and running applications within the Windows Windows Subsystem for Lin
    `sudo docker run hello-world`
 
 This command should download and run a Docker container and output a "Hello from Docker!" message.
+
+## Post-installation steps.  running as non-root user
+
+To run docker without having to use sudo, you can create a docker group and add yourself to that group.
+   `sudo groupadd docker`
+
+   `sudo usermod -aG docker $USER`
+
+Once you've this, try running the hello-world example without using sudo
+   `docker run hello-world`
+
+
