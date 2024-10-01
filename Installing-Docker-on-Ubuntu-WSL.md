@@ -35,7 +35,7 @@ Installing and running applications within the Windows Windows Subsystem for Lin
 
    enter 1 to select iptables-legacy.
 
-## Verify that Docker is insalled correctly.
+## Verify that Docker is installed correctly.
 
 1. Start the Docker service by running the following commands:
 
@@ -50,11 +50,13 @@ This command should download and run a Docker container and output a "Hello from
 ## Post-installation steps.  running as non-root user
 
 To run docker without having to use sudo, you can create a docker group and add yourself to that group.
+
    `sudo groupadd docker`
 
    `sudo usermod -aG docker $USER`
 
-Once you've this, try running the hello-world example without using sudo
+Once you've this log out, and then connect to wsl again. Try running the hello-world example without using sudo.
+
    `docker run hello-world`
 
 
