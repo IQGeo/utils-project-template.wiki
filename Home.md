@@ -16,3 +16,8 @@ It includes the following:
 ## Containers on Windows
 For details on developing with containers on Windows, follow the instructions in the following document:
 [Developing with Containers on Windows](Developing-with-containers-on-Windows)
+
+
+## Module dependencies
+For details on module dependencies and versions, follow the instructions in the following document:
+[Module dependencies](Module-dependencies)
