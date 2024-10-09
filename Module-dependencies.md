@@ -22,9 +22,8 @@ Module dependencies
 |                             |         | mywapp_common  | >=6.0              |
 |                             | 7.0.5.2 | platform       | >=7.1              |
 |                             |         | mywapp_common  | 7.0.5.2            |
-| network_revenue_optimizer   | 1.4     | comms          | 3.2                |
-|                             |         | platform       | >=7.1              |
-|                             | 7.0.1.3 | comms          | 3.1                |
+| network_revenue_optimizer   | 1.4     | platform       | >=7.1              |
+|                             | 7.0.1.3 | platform       | >=7.0              |
 | pia_interface               | 2.6     | platform       | >=7.1              |
 |                             | 2.5     | platform       | >=7.1              |
 | capture                     | 3.2     | platform       | >=7.1              |
