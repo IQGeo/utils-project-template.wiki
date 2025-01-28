@@ -24,4 +24,4 @@ For details on module dependencies and versions, follow the instructions in the 
 
 ## Module deployments
 For details on modules with extra instructions, follow the documents below:
-* [PIA Interface](Module-Deployments:-PIA-Interface)
+* [PIA Interface](https://github.com/IQGeo/utils-project-template/wiki/Module-Deployments:-PIA-Interface)
