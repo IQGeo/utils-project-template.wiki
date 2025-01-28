@@ -2,7 +2,8 @@
 
 ## Summary
 
-pia_interface requires some additions to interact with PIA.
+The page lists manual additions that are required when configuring a template based project to use the pia_interface module.
+It applies to version 2.7 of the pia_interface module.
 
 * [Import JS](#import-js): pia_interface needs to be imported into your application
 * [RQ Worker](#rq-worker): and an RQ worker to process requests to PIA.
@@ -12,7 +13,7 @@ pia_interface requires some additions to interact with PIA.
 
 ### Import JS
 
-#### A: Custom application
+#### With a custom application definition
 if there are custom application definition files `main.*.js` Import the pia interface into the appropriate file.
 
 ```
@@ -20,8 +21,8 @@ import initPiaInterface from 'modules/pia_interface/js/main.pia_interface';
 initPiaInterface();
 ```
 
-#### B: No custom application
-if not, add it to NMT by including the append-pia-interface.sh script along side your dockerfile.build, and adding following to the custom section of dockerfile.build
+#### With no custom application definition
+if the project doesn't need a custom application definition then pia_interface can be added to NMT by including the append-pia-interface.sh script along side your dockerfile.build, and adding following to the custom section of dockerfile.build
 
 append-pia-interface.sh
 ```
@@ -49,7 +50,7 @@ RUN /opt/iqgeo/data/append-pia-interface.sh
 ***
 
 ### RQ Worker
-pia_interface v2.7 predate the release of the Long Running Task (LRT) framework, but with a few modifications to dockerfile.tools we can use the standard iqgeo-worker.
+pia_interface v2.7 predates the release of the Long Running Task (LRT) framework, but with a few modifications to dockerfile.tools we can use the standard iqgeo-worker.
 
 
 #### Additional entrypoint script for RQ Worker
