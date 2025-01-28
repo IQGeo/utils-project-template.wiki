@@ -82,7 +82,7 @@ ENV PATH="$PYTHONPATH/bin:$PATH"
 ### PIA Configuration
 
 #### Runtime environment variables.
-The following environment variables should be passed to both the **iqgeo **and **iqgeo-worker** services.
+The following environment variables should be passed to both the **iqgeo** and **iqgeo-worker** services.
 Be sure to handle credentials securely, for example using secrets.
 
 * PIA_BASE_URI
