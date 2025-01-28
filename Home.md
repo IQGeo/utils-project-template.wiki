@@ -21,3 +21,7 @@ For details on developing with containers on Windows, follow the instructions in
 ## Module dependencies
 For details on module dependencies and versions, follow the instructions in the following document:
 [Module dependencies](Module-dependencies)
+
+## Module deployments
+For details on modules with extra instructions, follow the documents below:
+* [PIA Interface](Module-Deployments:-PIA-Interface)
