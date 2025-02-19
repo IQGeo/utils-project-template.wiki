@@ -6,7 +6,9 @@ Module dependencies
 | comms                       | 3.2     | platform       | >=7.1              |
 |                             | 3.1     | platform       | >=7.1              |
 |                             | 7.0.3.0 | platform       | >=7.0              |
-| comsof                      | 1.4     | comms          | 3.2                |
+| comsof                      | 1.5     | comms          | >=3.2              |
+|                             |         | platform       | >=7.2              |
+|                             | 1.4     | comms          | 3.2                |
 |                             |         | platform       | >=7.2              |
 |                             | 1.3     | comms          | 3.2                |
 |                             | 1.2     | comms          | 3.2                |
