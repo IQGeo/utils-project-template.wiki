@@ -6,8 +6,8 @@ Installing Ubuntu using Windows Subsystem for Linux:
 ## Enabling required optional features
 
 1. Lauch Powershell and run the following commands.
-2. Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux.
-3. Enable-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform.
+2. Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux
+3. Enable-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform
 
 ## Install Windows Subsystem for Linux
 
