@@ -26,13 +26,14 @@ For details on module dependencies and versions, follow the instructions in the 
 For details on modules with extra instructions, follow the documents below:
 * [PIA Interface](Module-Deployments-PIA-Interface)
 
-# Developing with Electron
+# Additional Development Workflows
+Linking to Anywhere Electron App for Testing
+To streamline development, the project template includes support for running the Anywhere Electron app against local builds with live updates.
 
-In order to facilitate faster development when working on the Electron app, a few features have been added to the project template. This includes a command to lauch the electron app referencing local build directories and commands to watch for updates and copy relevant files.
-
--   Before opening the app in a container, go to "Run and Debug" and run "Launch Electron". This will open the electron app locally in developer mode.
--   Select "Reopen in Container" to run the app in Docker.
--   If the app is not already watching and building, run the task "Build and Watch"
--   Run the task "Electron Watch"
-
-As changes are made in the code base, the app will automatically be rebuilt and the bundles will be copied to the "native" directory, which is a volume and can be accessed by the host machine. When the Electron app was launched it was pointed to the "native" directory connected to the container. As that directory is updated by the container, those changes can be viewed once the Electrong app has been reloaded using "command + R".
+## Steps
+- Outside the dev container, go to Run and Debug and run Launch Anywhere. This starts the Electron app locally in developer mode.
+- When launching Anywhere for the first time, you’ll be prompted to create and download an initial extract. Complete this step before continuing.
+- In VS Code, select Reopen in Container to enter the dev container.
+- Inside the container, run the Electron Watch task from the command palette.
+Note: Build and Watch starts automatically when the container launches.
+The native directory is a shared volume between the container and host. As files are rebuilt and copied to this directory, the Electron app (launched earlier) will reflect the changes. Use Cmd + R in the Anywhere app to reload and view updates.
