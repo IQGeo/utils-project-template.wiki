@@ -3,7 +3,8 @@ Module dependencies
 
 | Module                      | Version | Dependency     | Dependency Version |
 |-----------------------------|---------|----------------|--------------------|
-| comms                       | 3.3     | platform       | >=7.2              |
+| comms                       | 3.4     | platform       | >=7.3              |
+|                             | 3.3     | platform       | >=7.2              |
 |                             | 3.2     | platform       | >=7.1              |
 |                             | 3.1     | platform       | >=7.1              |
 |                             | 7.0.3.0 | platform       | >=7.0              |
