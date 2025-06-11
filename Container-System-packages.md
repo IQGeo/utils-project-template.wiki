@@ -9,6 +9,6 @@
 * libsqlite3-mod-spatialite
 
 ### Addiotional packages installed in appserver images:
-* IQgeo products
+* IQGeo products
 * Apache 2
 * Apache module mod-wsgi-py3
