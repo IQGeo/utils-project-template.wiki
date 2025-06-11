@@ -8,7 +8,10 @@
 * libspatialite 7
 * libsqlite3-mod-spatialite
 
-### Addiotional packages installed in appserver images:
+The base container image that contains this packages is rebuilt weekly
+
+### Additional packages installed in appserver images:
 * IQGeo products
 * Apache 2
 * Apache module mod-wsgi-py3
+
