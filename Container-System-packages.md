@@ -8,7 +8,7 @@
 * libspatialite 7
 * libsqlite3-mod-spatialite
 
-The base container image that contains this packages is rebuilt weekly
+The base container image that contains these packages is rebuilt weekly
 
 ### Additional packages installed in appserver images:
 * IQGeo products
