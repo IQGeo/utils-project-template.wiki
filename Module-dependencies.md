@@ -20,7 +20,7 @@ Module dependencies
 |                             | 7.0.2.3 | platform       | >=7.0              |
 | gas                         | 1.2     | platform       | >=7.2              |
 | workflow_manager            | 4.0     | platform       | >=7.2              |
-|                             |         | groups         | >=1.0              |
+|                             |         | groups         | >=1.1              |
 |                             | 3.1     | platform       | >=7.2              |
 |                             |         | groups         | >=1.0              |
 |                             | 7.0.3.0 | platform       | >=7.1              |
