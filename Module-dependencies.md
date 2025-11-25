@@ -41,8 +41,7 @@ Module dependencies
 |                             | 1.5     | platform       | >=7.2              |
 |                             | 1.4     | platform       | >=7.1              |
 |                             | 7.0.1.3 | platform       | >=7.0              |
-| nro_nmt                     | 1.0     | nro            | >=1.7              |
-|                             | 1.0     | comms          | >=3.4              |
+| nro_nmt                     | 1.7     | comms          | >=3.4              |
 | pia_interface               | 2.8     | comms          | >=3.2              |
 |                             | 2.8     | platform       | >=7.2              |
 |                             | 2.7     | comms          | >=3.2              |
