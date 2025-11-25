@@ -36,7 +36,7 @@ Module dependencies
 |                             |         | mywapp_common  | >=6.0              |
 |                             | 7.0.5.2 | platform       | >=7.1              |
 |                             |         | mywapp_common  | 7.0.5.2            |
-| network_revenue_optimizer   | 1.7     | platform       | >=7.3              |
+| network_revenue_optimizer   | 1.7     | platform       | >=7.4              |
 |                             | 1.6     | platform       | >=7.3              |
 |                             | 1.5     | platform       | >=7.2              |
 |                             | 1.4     | platform       | >=7.1              |
