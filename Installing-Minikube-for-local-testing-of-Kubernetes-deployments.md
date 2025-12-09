@@ -107,7 +107,7 @@ To start Minikube and enable the Nginx addon, follow these steps:
 ## Deploying an Application Using Helm
 
 ### (Optional) Load Docker Images into Minikube
-#### This may be necessary for localy built images or manually pulled images.
+#### This may be necessary for locally built images or manually pulled images.
 
 1. Build your Docker image locally:
     ```bash
