@@ -86,7 +86,7 @@ To start Minikube and enable the Nginx addon, follow these steps:
     kubectl edit configmap coredns -n kube-system
     ```
 
-    Add the following block after the `.:53` section, replacing `<MINIKUBE_IP>` with the IP retrieved in the previous step:
+    Add the following block after the `.:53` section, using the same indentation as that section, and replacing `<MINIKUBE_IP>` with the IP retrieved in the previous step:
     ```
     localhost:53 {
         errors
