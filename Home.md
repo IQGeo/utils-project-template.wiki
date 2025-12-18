@@ -11,7 +11,14 @@ It includes the following:
 -   Deployment configuration
     -   container image definitions optimised for deployment
     -   example docker-compose and instructions to build and run deployment docker containers
+    -   Kubernetes Helm deployment guides
 
+
+## Kubernetes Deployment Guides
+For deploying the IQGeo Platform on Kubernetes:
+* [IQGeo Platform Helm Deployment Guide](IQGeo-Platform-Helm-Deployment-Guide) - Main deployment guide with configuration and CLI deployment
+* [Minikube Setup for Testing](Minikube-Setup-for-Testing-Deployments) - Local testing and development setup
+* [Rancher UI Deployment Guide](Rancher-UI-Deployment-Guide) - Web-based deployment using Rancher interface
 
 ## Containers on Windows
 For details on developing with containers on Windows, follow the instructions in the following document:
