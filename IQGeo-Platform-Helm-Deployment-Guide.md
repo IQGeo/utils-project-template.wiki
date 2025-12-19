@@ -5,7 +5,6 @@ This guide covers deploying a project based on IQGeo Platform and the project te
 
 - Kubernetes cluster (version 1.20+)
 - Helm 3.x installed
-- kubectl configured and connected to your cluster
 
 ## Configuration (Required for All Deployments)
 
@@ -15,7 +14,7 @@ The application uses a `values.yaml` file for configuration. This file will have
 
 For different environments, create separate `values-<env>.yaml` files (qa, staging, production) and specify them during deployment.
 
-**To view all available values** in the Helm chart:
+**If you need to define additional configuration options, you can see the full list of available values** in the Helm chart:
 ```bash
 # Production chart
 helm show values oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform
