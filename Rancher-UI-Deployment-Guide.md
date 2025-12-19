@@ -1,6 +1,6 @@
 This guide covers deploying the IQGeo Platform using the Rancher UI instead of command-line tools.
 
-> **Prerequisites**: Complete the [Configuration](IQGeo-Platform-Helm-Deployment-Guide#configuration-required-for-all-deployments) section first.
+> **Prerequisites**: Complete the [Configuration](Kubernetes-Deployment-Guide#configuration-required-for-all-deployments) section first.
 
 ## Prerequisites
 

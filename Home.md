@@ -16,7 +16,7 @@ It includes the following:
 
 ## Kubernetes Deployment Guides
 For deploying the IQGeo Platform on Kubernetes:
-* [IQGeo Platform Helm Deployment Guide](IQGeo-Platform-Helm-Deployment-Guide) - Main deployment guide with configuration and CLI deployment
+* [Kubernetes Deployment Guide](Kubernetes-Deployment-Guide) - Main deployment guide with configuration and CLI deployment
 * [Minikube Setup for Testing](Minikube-Setup-for-Testing-Deployments) - Local testing and development setup
 * [Rancher UI Deployment Guide](Rancher-UI-Deployment-Guide) - Web-based deployment using Rancher interface
 

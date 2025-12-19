@@ -1,6 +1,6 @@
 This guide covers setting up the IQGeo Platform on Minikube for testing deployments locally.
 
-> **Prerequisites**: Complete the [Configuration](IQGeo-Platform-Helm-Deployment-Guide#configuration-required-for-all-deployments) section first.
+> **Prerequisites**: Complete the [Configuration](Kubernetes-Deployment-Guide#configuration-required-for-all-deployments) section first.
 
 ## Prerequisites
 

@@ -1,16 +1,18 @@
 
-This guide covers deploying a project based on IQGeo Platform and the project template, using Helm on any Kubernetes cluster.
+This guide covers deploying a project based on IQGeo Platform and the project template to Kubernetes clusters.
 
 ## Prerequisites
 
 - Kubernetes cluster (version 1.20+)
-- Helm 3.x installed
+- Project container images available either:
+  - In your project registry (for production/test environments)
+  - Built locally (for Minikube) - See [Building Images Locally](https://github.com/IQGeo/utils-project-template/blob/master/deployment/README.md#building-images-locally)
 
 ## Configuration (Required for All Deployments)
 
 ### Step 1: Configure Values
 
-The application uses a `values.yaml` file for configuration. This file will have been adjusted from values in `.iqgeorc.jsonc` during project setup.
+The application uses a `values.yaml` file for configuration. This file is generated from values in `.iqgeorc.jsonc` during [project setup and configuration](https://github.com/IQGeo/utils-project-template/blob/master/README.md#configuring-the-project).
 
 For different environments, create separate `values-<env>.yaml` files (qa, staging, production) and specify them during deployment.
 
@@ -36,6 +38,11 @@ Once configuration is complete, follow the steps for your deployment method:
 ---
 
 ## Deployment via CLI
+
+### Additional Prerequisites for CLI
+
+- Helm 3.x installed
+- kubectl configured and connected to your cluster
 
 ### Step 2: Namespace Setup
 
