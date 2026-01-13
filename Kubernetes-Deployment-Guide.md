@@ -1,5 +1,9 @@
 
-This guide covers deploying a project based on IQGeo Platform and the project template to Kubernetes clusters.
+This guide describes how to deploy an IQGeo Platform-based project to a Kubernetes cluster.
+
+## Project setup and configuration
+All deployments start with project configuration as described in the project template README file: [project setup and configuration](https://github.com/IQGeo/utils-project-template/blob/master/README.md#configuring-the-project). 
+
 
 ## Prerequisites
 
