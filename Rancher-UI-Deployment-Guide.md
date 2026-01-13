@@ -8,151 +8,165 @@ This guide covers deploying the IQGeo Platform using the Rancher UI instead of c
 - Target Kubernetes cluster connected to Rancher
 - Container registry credentials (Harbor)
 
-## Deployment Steps
+## Deployment steps
 
 ### Step 1: Create namespace
 
-1. Navigate to your cluster in Rancher
-2. Go to **Cluster** → **Namespaces**
-3. Click **Create Namespace**
-4. Enter namespace name (e.g., `production`, `staging`, `dev`)
-5. Click **Create**
+1. Navigate to your cluster in Rancher. In the upper left corner, from the action menu, click **Cluster Management**.
+1. For the cluster you want to deploy to, click **Explore**.
+1. Go to **Cluster** → **Projects/Namespaces**.
+1. For the project that you want to deploy to, click **Create Namespace**.
+1. Enter a name (for example, `production`, `staging`, `dev`).
+1. (Optional) Enter a **Description**.
+1. Click **Create**.
 
 ### Step 2: Create required secrets
 
-Navigate to **Storage** → **Secrets** in your namespace.
+In Rancher, navigate to your namespace and go to **Storage** → **Secrets**.
 
-#### Container Registry Secret
+#### Container registry secret
 
-1. Click **Create**
-2. Choose **Registry Credentials** (or **Docker Registry**)
-3. Fill in:
+1. Click **Create**.
+1. Click **Registry** (or **Docker Registry**).
+1. Enter the:
    - **Name**: `container-registry`
-   - **Server Address**: `harbor.delivery.iqgeo.cloud`
+   - **Registry Domain Name**: `harbor.delivery.iqgeo.cloud`
    - **Username**: Your Harbor username
-   - **Password**: Your Harbor password
-4. Click **Create**
+   - **Password**: Your Harbor password.
+1. Click **Create**.
 
-#### Database Credentials Secret
+#### Database credentials secret
 
-1. Click **Create**
-2. Choose **Opaque** secret type
-3. Fill in:
-   - **Name**: `db-credentials`
-   - **Data Key 1**: `username` → Your database username
-   - **Data Key 2**: `password` → Your database password
-4. Click **Create**
+1. Click **Create**.
+1. Click **Opaque**.
+1. Enter the **Name**: `db-credentials`.
+1. In the **Data** section:
+   - Enter **Key**: `username` and **Value**: your database username.
+   - Click **Add**.
+   - Enter **Key**: `password` and **Value**: your database password.
+1. Click **Create**.
 
-#### OIDC Client Secret
+#### OIDC client secret
 
-1. Click **Create**
-2. Choose **Opaque** secret type
-3. Fill in:
-   - **Name**: `oidc-client-secret`
-   - **Data Key**: `oidc-client-secret` → Your OIDC client secret value
-4. Click **Create**
+1. Click **Create**.
+1. Click **Opaque**.
+1. Enter the **Name**: `oidc-client-secret` 
+1. In the **Data** section, enter the:
+   - **Key**: `oidc-client-secret`
+   - **Value**: Your OIDC client secret value.
+1. Click **Create**.
 
-### Step 3: Deploy Helm chart
+### Step 3: Add the Helm chart repository
 
-1. Navigate to **Apps** → **Charts** (or **Repositories** → **Charts**)
-2. Search for `iqgeo-platform` or add the Harbor helm repository:
-   - Go to **Repositories** → **Create**
-   - **Name**: `harbor-iqgeo`
-   - **Index URL**: `oci://harbor.delivery.iqgeo.cloud/helm`
-   - **Enable** the repository
-3. Click on the `iqgeo-platform` chart
-4. Click **Install** (or **Upgrade** if updating)
-5. Configure:
-   - **Name**: `iqgeo`
-   - **Namespace**: Select your target namespace
-   - **Values**: 
-     - Copy your `values-<env>.yaml` content into the YAML editor
-     - Or use **Edit as YAML** to paste the entire values file
-6. Click **Install**/**Upgrade**
+> **Note**: This step is only required if you are adding IQGeo to your cluster for the first time and have not yet added the Helm chart. To check for the Helm chart, follow steps 1 and 2 in the section [Step 4: Deploy the application](#step-4-deploy-the-application).
 
-### Step 4: Verify deployment
+1. Go to your cluster and navigate to **Apps**.
+1. Go to **Repositories**.
+1. Click **Create**.
+1. Enter:
+   - **Name**: `harbor-iqgeo`.
+   - **Target**: OCI Repository
+   - **Index URL**: `oci://harbor.delivery.iqgeo.cloud/helm`.
+1. Select an authentication type and enter the credentials.
+1. Click **Create**.
 
-#### Check Pods
+### Step 4: Deploy the application
 
-1. Navigate to your namespace
-2. Go to **Workload** → **Pods**
-3. Verify pods are in **Running** state
-4. Click on pods to view logs and details
+1. Go to your cluster and navigate to **Apps** → **Charts**.
+1. In the **Filter** field, search for `iqgeo-platform`.
+1. Click on the `iqgeo-platform` chart.
+1. Click **Install** (or **Upgrade** if updating).
+1. Configure:
+   - **Namespace**: Select your target namespace.
+   - **Name**: `iqgeo`.
+1. Click **Next**.
+1. Copy your `values-<env>.yaml` content into the YAML editor.
+     - Or use **Edit as YAML** to paste the entire values file.
+1. Click **Install** or **Upgrade**.
 
-#### Check Services
+### Step 5: Verify deployment
 
-1. Go to **Service Discovery** → **Services**
-2. Verify services are created and have cluster IPs assigned
+#### Check pods
 
-#### Check Ingress
+1. Navigate to your namespace.
+1. Go to **Workload** → **Pods**.
+1. Verify pods are in **Running** state.
+1. Click on pods to view logs and details.
 
-1. Go to **Service Discovery** → **Ingress**
-2. Verify ingress rules are created
-3. Check the ingress host names resolve correctly
+#### Check services
 
-#### View Logs
+1. Go to **Service Discovery** → **Services**.
+1. Verify services are created and have cluster IPs assigned.
 
-1. Select a pod from **Workload** → **Pods**
-2. Click on the pod name
-3. Go to **Logs** tab to view container logs
+#### Check ingress
 
-### Step 5: View chart values
+1. Go to **Service Discovery** → **Ingress**.
+1. Verify ingress rules are created.
+1. Check the ingress host names resolve correctly.
+
+#### View logs
+
+1. Select a pod from **Workload** → **Pods**.
+1. Click on the pod name.
+1. Go to **Logs** tab to view container logs.
+
+### Step 6: View chart values
 
 To see all available values for the chart:
 
-1. Go to **Apps** → **Installed Apps**
-2. Click on your `iqgeo` release
-3. Go to **Chart Values** or **Edit YAML** to see the rendered values
+1. Go to **Apps** → **Installed Apps**.
+1. Click on your `iqgeo` release.
+1. Go to **Chart Values** or **Edit YAML** to see the rendered values.
 
-## Updating the Deployment
+## Updating the deployment
 
-1. Go to **Apps** → **Installed Apps**
-2. Find your `iqgeo` release
-3. Click **⋮** (menu) → **Edit**
-4. Update values in the YAML editor
-5. Click **Save** or **Upgrade**
+1. Go to **Apps** → **Installed Apps**.
+1. Find your `iqgeo` release.
+1. Click **⋮** (menu) → **Edit**.
+1. Update values in the YAML editor.
+1. Click **Save** or **Upgrade**.
 
 ## Troubleshooting
 
-### Viewing Pod Logs
+### Viewing pod logs
 
-1. **Workload** → **Pods**
-2. Select the problematic pod
-3. Go to **Logs** tab
-4. Use **Previous** to view logs from crashed containers
+1. **Workload** → **Pods**.
+1. Select the problematic pod.
+1. Go to **Logs** tab.
+1. Use **Previous** to view logs from crashed containers.
 
-### Checking Events
+### Checking events
 
-1. Select a pod or workload
-2. Go to **Events** tab to see recent events
-3. Look for error messages or warnings
+1. Select a pod or workload.
+1. Go to **Events** tab to see recent events.
+1. Look for error messages or warnings.
 
-### Inspecting Secrets
+### Inspecting secrets
 
-1. Go to **Storage** → **Secrets**
-2. Click on the secret name to view its contents
-3. Verify values are correct (base64 decoded in Rancher)
+1. Go to **Storage** → **Secrets**.
+1. Click on the secret name to view its contents.
+1. Verify values are correct (base64 decoded in Rancher).
 
-### Checking Resource Status
+### Checking resource status
 
-1. Go to **Cluster** → **Nodes** to check node health
-2. Go to **Cluster** → **Namespaces** to check namespace quotas
-3. Use **Monitoring** for CPU/Memory usage graphs
+1. Go to **Cluster** → **Nodes** to check node health.
+1. Go to **Cluster** → **Namespaces** to check namespace quotas.
+1. Use **Monitoring** for CPU/Memory usage graphs.
 
-### Rolling Updates
+### Rolling updates
 
 If you need to restart pods without changing configuration:
 
-1. Go to **Workload** → **Deployments**
-2. Select the deployment
-3. Click **⋮** → **Roll Restart**
-4. Pods will restart one at a time
+1. Go to **Workload** → **Deployments**.
+1. Select the deployment.
+1. Click **⋮** → **Roll Restart**.
+1. Pods will restart one at a time.
 
-## Multi-Cluster Deployments
+## Multi-cluster deployments
 
 To deploy to multiple clusters via Rancher:
 
-1. Go to **Home** → **Local** (or select your cluster)
-2. Switch between clusters using the dropdown at top-left
-3. Repeat deployment steps for each cluster
-4. Use the same values file to maintain consistency
+1. Go to **Home** → **Local** (or select your cluster).
+2. Switch between clusters using the dropdown at top-left.
+3. Repeat deployment steps for each cluster.
+4. Use the same values file to maintain consistency.
