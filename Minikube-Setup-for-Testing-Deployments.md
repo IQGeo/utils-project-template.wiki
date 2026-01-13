@@ -1,5 +1,13 @@
 This guide covers setting up the IQGeo Platform on Minikube for testing deployments locally.
 
+## Contents
+
+- [Prerequisites](#prerequisites)
+- [Build and test images locally](#build-and-test-images-locally)
+- [Deploy the application](#deploy-the-application)
+- [Troubleshooting](#troubleshooting)
+- [Common Minikube commands](#common-minikube-commands)
+
 ## Prerequisites
 
 - [Kubernetes configuration](Kubernetes-Deployment-Guide#configuration-for-all-kubernetes-deployments) completed
@@ -64,7 +72,7 @@ These settings ensure:
 - Ingress is configured for the local `iqgeo.localhost` domain
 - PostgreSQL and Keycloak subcharts are enabled for integrated testing
 
->**Important**: Do not set `image.projectRegistry` in `values-minikube.yaml` when using locally built images. The chart will use unqualified image names, which Minikube will resolve from its local Docker daemon.
+>**Important**: Do not set `image.projectRegistry` in `values-minikube.yaml` when using locally built images. The chart uses unqualified image names (names without registry paths), which Minikube resolves from its local Docker daemon.
 
 ### Step 2: Set up the namespace
 
@@ -103,12 +111,12 @@ minikube dashboard
 
 ### Ingress issues
 
-1. Ensure ingress addon is enabled:
+1. Ensure the ingress addon is enabled:
 ```bash
 minikube addons list | grep ingress
 ```
 
-2. Verify tunnel is running:
+2. Verify the tunnel is running:
 ```bash
 minikube tunnel
 ```
@@ -146,7 +154,7 @@ kubectl top nodes
 kubectl top pods
 ```
 
-## Common Commands
+## Common Minikube commands
 
 ```bash
 # Start Minikube
