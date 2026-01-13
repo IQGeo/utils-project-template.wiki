@@ -45,23 +45,7 @@ minikube ssh -- docker images | grep iqgeo
 
 ### 1. Configure Minikube Values
 
-Use the example `values-minikube.yaml` file in the template as a starting point. Ensure your values file includes these settings:
-
-```yaml
-global:
-  domain: iqgeo.localhost
-
-# Test-only, Non-production sub charts
-postgis:
-  enabled: true
-
-keycloak:
-  enabled: true
-```
-
-These settings ensure:
-- Ingress is configured for local `iqgeo.localhost` domain
-- PostgreSQL and Keycloak subcharts are enabled for integrated testing
+Use the example `values-minikube.yaml` file in the template as a starting point and update it as needed. Ensure `global.domain` is set to `iqgeo.localhost` in your values file.
 
 **Important**: Do not set `image.projectRegistry` when using locally built images. The chart will use unqualified image names which Minikube will resolve from its local Docker daemon.
 
@@ -76,14 +60,14 @@ kubectl config set-context --current --namespace=default
 
 ```bash
 # Deploy development version with PostgreSQL and Keycloak subcharts
-helm upgrade --install iqgeo oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform-dev --devel -f ./deployment/helm/values.yaml
+helm upgrade --install iqgeo oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform-dev --devel -f ./deployment/helm/minikube/values-minikube.yaml
 ```
 
 ### 4. Enable Ingress Access
 
 ```bash
 # Enable LoadBalancer support
-minikube tunnel
+sudo minikube tunnel
 ```
 
 The application will be accessible at `https://platform.iqgeo.localhost` or your configured ingress hostname.
@@ -107,9 +91,9 @@ minikube dashboard
 minikube addons list | grep ingress
 ```
 
-2. Verify tunnel is running:
+2. Ensure tunnel is running:
 ```bash
-minikube tunnel
+sudo minikube tunnel
 ```
 
 3. Check ingress controller pods:

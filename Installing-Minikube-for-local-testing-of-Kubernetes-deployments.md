@@ -124,7 +124,7 @@ To start Minikube and enable the Nginx addon, follow these steps:
 
 4. Run the following command to enable access to deployed applications:
     ```bash
-    minikube tunnel
+    sudo minikube tunnel
     ```
     Since the application is hosted on `localhost`, no changes to the host file are required.
 
