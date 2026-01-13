@@ -10,7 +10,9 @@ This guide covers setting up the IQGeo Platform on Minikube for testing deployme
 
 ## Build and test images locally
 
-Two options for getting locally built images into Minikube:
+You have two options for getting locally built images into Minikube:
+- [Build directly in Minikube](#option-1-build-directly-in-minikube-faster)
+- [Build externally and load into Minikube](#option-2-build-externally-and-load)
 
 ### Option 1: Build directly in Minikube (faster)
 
@@ -24,8 +26,8 @@ eval $(minikube docker-env)
 minikube ssh -- docker images | grep iqgeo
 ```
 
-**Advantages**: Faster, images are immediately available in Minikube  
-**Considerations**: May encounter memory constraints on larger builds
+- **Advantages**: Faster and immediately available in Minikube
+- **Limitations**: Limited by Minikube VM memory constraints
 
 ### Option 2: Build externally and load
 
@@ -37,14 +39,14 @@ minikube ssh -- docker images | grep iqgeo
 ./deployment/helm/minikube/minikube_image_load.sh
 ```
 
-**Advantages**: No memory constraints from Minikube VM  
-**Considerations**: Requires additional image transfer step
+- **Advantages**: No memory constraints
+- **Limitations**: Requires additional image transfer step
 
 ## Deploy the application
 
 ### Step 1: Configure Minikube values
 
-Use the example `values-minikube.yaml` file in the template as a starting point. Ensure your values file includes these settings:
+Use the example `values-minikube.yaml` file in the project template as a starting point (deployment/helm/minikube). Ensure your values file includes these settings:
 
 ```yaml
 global:
@@ -59,10 +61,10 @@ keycloak:
 ```
 
 These settings ensure:
-- Ingress is configured for local `iqgeo.localhost` domain
+- Ingress is configured for the local `iqgeo.localhost` domain
 - PostgreSQL and Keycloak subcharts are enabled for integrated testing
 
-**Important**: Do not set `image.projectRegistry` when using locally built images. The chart will use unqualified image names which Minikube will resolve from its local Docker daemon.
+>**Important**: Do not set `image.projectRegistry` in `values-minikube.yaml` when using locally built images. The chart will use unqualified image names, which Minikube will resolve from its local Docker daemon.
 
 ### Step 2: Set up the namespace
 
