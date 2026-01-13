@@ -19,7 +19,7 @@ The application uses a `values.yaml` file for configuration. This file is genera
 
 For different environments, create separate `values-<env>.yaml` files (qa, staging, production) and specify them during deployment.
 
-**If you need to define additional configuration options, you can see the full list of available values** in the Helm chart:
+>  **Tip:** If you need to define additional configuration options, you can see the full list of available values in the Helm chart:
 ```bash
 # Production chart
 helm show values oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform
