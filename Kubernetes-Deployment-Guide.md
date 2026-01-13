@@ -13,11 +13,9 @@ All deployments start with project configuration as described in the project tem
 
 ## Configuration for all Kubernetes deployments
 
-### Step 1: Configure values
+1. The application uses a `values.yaml` file for configuration. This file is generated from values in `.iqgeorc.jsonc` as described in the project README file:  [Configure the project](https://github.com/IQGeo/utils-project-template/blob/master/README.md#configure-the-project).
 
-The application uses a `values.yaml` file for configuration. This file is generated from values in `.iqgeorc.jsonc` as described in the project README file:  [Configure the project](https://github.com/IQGeo/utils-project-template/blob/master/README.md#configure-the-project).
-
-For different environments, create separate `values-<env>.yaml` files (qa, staging, production) and specify them during deployment.
+1. For different environments, create separate `values-<env>.yaml` files (qa, staging, production) and specify them during deployment.
 
 >  **Tip:** If you need to define additional configuration options, you can see the full list of available values in the Helm chart:
 ```bash
@@ -30,38 +28,38 @@ helm show values oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform-dev
 
 ---
 
-## Deployment Methods
+## Deployment methods
 
 Once configuration is complete, follow the steps for your deployment method:
 
-- **[Command Line (Helm/kubectl)](#deployment-via-cli)** - Standard Helm deployment using command-line tools
-- **[Minikube Setup](Minikube-Setup-for-Testing-Deployments)** - Local testing and development on Minikube
-- **[Rancher UI](Rancher-UI-Deployment-Guide)** - Web-based deployment using Rancher interface
+- [Command line (Helm and kubectl)](#command-line-helm-and-kubectl) - Standard Helm deployment using command-line interface (CLI) tools (described on this page)
+- [Minikube guide for testing deployments](Minikube-Setup-for-Testing-Deployments) - Local testing and development on Minikube
+- [Rancher UI deployment guide](Rancher-UI-Deployment-Guide) - Web-based deployment using Rancher interface
 
 ---
 
-## Deployment via CLI
+## Command line (Helm and kubectl)
 
-### Additional Prerequisites for CLI
+### Additional prerequisites for CLI
 
 - Helm 3.x installed
 - kubectl configured and connected to your cluster
 
-### Step 2: Namespace Setup
+### Step 1: Set up the namespace
 
 Create and configure your deployment namespace:
 ```bash
-# Replace <namespace> with your target namespace (e.g., dev, staging, production)
+# Replace <namespace> with your target namespace (for example, dev, staging, production)
 kubectl create namespace <namespace> --dry-run=client -o yaml | kubectl apply -f -
 kubectl config set-context --current --namespace=<namespace>
 ```
 
-### Step 3: Required Secrets
+### Step 2: Create required secrets
 
 Create Kubernetes secrets for:
-- **Container registry access** (`container-registry`) - for pulling images 
-- **Database credentials** (`db-credentials`) - for database connection
-- **OIDC client secret** (`oidc-client-secret`) - if OIDC authentication is enabled
+- **Container registry access** (`container-registry`)—for pulling images 
+- **Database credentials** (`db-credentials`)—for database connection
+- **OIDC client secret** (`oidc-client-secret`)—if OIDC authentication is enabled
 
 **Setup examples:**
 ```bash
@@ -81,10 +79,10 @@ kubectl create secret generic oidc-client-secret \
   --from-literal=oidc-client-secret=<your-oidc-client-secret>
 ```
 
-### Step 4: Deploy the Application
+### Step 3: Deploy the application
 
 ```bash
-# Login to Harbor
+# Log in to Harbor
 helm registry login harbor.delivery.iqgeo.cloud
 
 # Deploy production version (excludes PostgreSQL and Keycloak subcharts)
@@ -94,7 +92,7 @@ helm upgrade --install iqgeo oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platfo
 helm upgrade --install iqgeo oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform-dev --devel -f ./deployment/helm/values.yaml
 ```
 
-### Step 5: Verify Deployment
+### Step 4: Verify the deployment
 
 ```bash
 # Check pod status
@@ -112,7 +110,7 @@ kubectl logs -l app.kubernetes.io/name=iqgeo-platform -f
 
 ## Troubleshooting
 
-### Pods Not Starting
+### Pods not starting
 
 ```bash
 # Check pod events and logs
@@ -124,7 +122,7 @@ kubectl top nodes
 kubectl top pods
 ```
 
-### Image Pull Errors
+### Image pull errors
 
 ```bash
 # Verify registry credentials
@@ -135,16 +133,14 @@ kubectl describe secret <registry-secret-name>
 docker pull <image-name>
 ```
 
-### Ingress Issues
+### Ingress issues
 
-1. Verify ingress controller is deployed and healthy
-2. Check DNS records point to load balancer
-3. Validate SSL/TLS certificates
-4. Review ingress class configurations
+1. Verify ingress controller is deployed and healthy.
+2. Check DNS records point to load balancer.
+3. Validate SSL/TLS certificates.
+4. Review ingress class configurations.
 
-For Minikube-specific troubleshooting, see [Minikube Setup](Minikube-Setup-for-Testing-Deployments#troubleshooting).
-
-### Network Connectivity
+### Network connectivity
 
 ```bash
 # Test pod-to-pod communication
@@ -157,7 +153,7 @@ kubectl exec -it <pod-name> -- curl -I https://google.com
 kubectl get endpoints
 ```
 
-### Database Connection Issues
+### Database connection issues
 
 ```bash
 # Check database pod logs
@@ -170,7 +166,7 @@ kubectl exec -it <app-pod> -- pg_isready -h <db-host> -p 5432
 kubectl get secrets | grep postgres
 ```
 
-### Resource Issues
+### Resource issues
 
 ```bash
 # Check cluster resource usage
@@ -182,4 +178,3 @@ kubectl top pods --containers
 # Review resource quotas (if configured)
 kubectl describe resourcequota
 ```
-
