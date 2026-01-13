@@ -71,18 +71,19 @@ In Rancher, navigate to your namespace and go to **Storage** → **Secrets**.
 1. Click **Create**.
 
 ### Step 4: Deploy the application
+ > **Tip**: If you already installed IQGeo and want to update (upgrade), follow the steps in the section [Update (upgrade) the deployment](#update-the-deployment).
 
 1. Go to your cluster and navigate to **Apps** → **Charts**.
 1. In the **Filter** field, search for `iqgeo-platform`.
 1. Click on the `iqgeo-platform` chart.
-1. Click **Install** (or **Upgrade** if updating).
+1. Click **Install**.  
 1. Configure:
    - **Namespace**: Select your target namespace.
    - **Name**: `iqgeo`.
 1. Click **Next**.
 1. Copy your `values-<env>.yaml` content into the YAML editor.
      - Or use **Edit as YAML** to paste the entire values file.
-1. Click **Install** or **Upgrade**.
+1. Click **Install**.
 
 ### Step 5: Verify deployment
 
@@ -118,7 +119,7 @@ To see all available values for the chart:
 1. Click on your `iqgeo` release.
 1. Go to **Chart Values** or **Edit YAML** to see the rendered values.
 
-## Updating the deployment
+## Update the deployment
 
 1. Go to **Apps** → **Installed Apps**.
 1. Find your `iqgeo` release.
