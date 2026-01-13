@@ -1,8 +1,7 @@
-
 This guide describes how to deploy an IQGeo Platform-based project to a Kubernetes cluster.
 
 ## Project setup and configuration
-All deployments start with project configuration as described in the project template README file: [project setup and configuration](https://github.com/IQGeo/utils-project-template/blob/master/README.md#configuring-the-project). 
+All deployments start with project configuration as described in the project template README file: [Configure the project](https://github.com/IQGeo/utils-project-template/blob/master/README.md#configure-the-project). 
 
 
 ## Prerequisites
@@ -10,13 +9,13 @@ All deployments start with project configuration as described in the project tem
 - Kubernetes cluster (version 1.20+)
 - Project container images available either:
   - In your project registry (for production/test environments)
-  - Built locally (for Minikube) - See [Building Images Locally](https://github.com/IQGeo/utils-project-template/blob/master/deployment/README.md#building-images-locally)
+  - Built locally (for Minikube) - See [Build the images](https://github.com/IQGeo/utils-project-template/blob/master/deployment/README.md#step-4-build-the-images)
 
-## Configuration (Required for All Deployments)
+## Configuration for all Kubernetes deployments
 
-### Step 1: Configure Values
+### Step 1: Configure values
 
-The application uses a `values.yaml` file for configuration. This file is generated from values in `.iqgeorc.jsonc` during [project setup and configuration](https://github.com/IQGeo/utils-project-template/blob/master/README.md#configuring-the-project).
+The application uses a `values.yaml` file for configuration. This file is generated from values in `.iqgeorc.jsonc` as described in the project README file:  [Configure the project](https://github.com/IQGeo/utils-project-template/blob/master/README.md#configure-the-project).
 
 For different environments, create separate `values-<env>.yaml` files (qa, staging, production) and specify them during deployment.
 
