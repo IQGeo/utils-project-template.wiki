@@ -1,16 +1,16 @@
 This guide covers deploying the IQGeo Platform using the Rancher UI instead of command-line tools.
 
-> **Prerequisites**: Complete the [Configuration](Kubernetes-Deployment-Guide#configuration-required-for-all-deployments) section first.
 
 ## Prerequisites
 
+- [Kubernetes configuration](Kubernetes-Deployment-Guide#configuration-for-all-kubernetes-deployments) completed
 - Access to Rancher cluster management interface
 - Target Kubernetes cluster connected to Rancher
 - Container registry credentials (Harbor)
 
 ## Deployment Steps
 
-### 1. Create Namespace
+### Step 1: Create namespace
 
 1. Navigate to your cluster in Rancher
 2. Go to **Cluster** → **Namespaces**
@@ -18,7 +18,7 @@ This guide covers deploying the IQGeo Platform using the Rancher UI instead of c
 4. Enter namespace name (e.g., `production`, `staging`, `dev`)
 5. Click **Create**
 
-### 2. Create Required Secrets
+### Step 2: Create required secrets
 
 Navigate to **Storage** → **Secrets** in your namespace.
 
@@ -52,7 +52,7 @@ Navigate to **Storage** → **Secrets** in your namespace.
    - **Data Key**: `oidc-client-secret` → Your OIDC client secret value
 4. Click **Create**
 
-### 3. Deploy Helm Chart
+### Step 3: Deploy Helm chart
 
 1. Navigate to **Apps** → **Charts** (or **Repositories** → **Charts**)
 2. Search for `iqgeo-platform` or add the Harbor helm repository:
@@ -70,7 +70,7 @@ Navigate to **Storage** → **Secrets** in your namespace.
      - Or use **Edit as YAML** to paste the entire values file
 6. Click **Install**/**Upgrade**
 
-### 4. Verify Deployment
+### Step 4: Verify deployment
 
 #### Check Pods
 
@@ -96,7 +96,7 @@ Navigate to **Storage** → **Secrets** in your namespace.
 2. Click on the pod name
 3. Go to **Logs** tab to view container logs
 
-### 5. View Chart Values
+### Step 5: View chart values
 
 To see all available values for the chart:
 
