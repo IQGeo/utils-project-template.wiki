@@ -1,19 +1,18 @@
 This guide covers setting up the IQGeo Platform on Minikube for testing deployments locally.
 
-> **Prerequisites**: Complete the [Configuration](Kubernetes-Deployment-Guide#configuration-required-for-all-deployments) section first.
-
 ## Prerequisites
 
-- [Minikube setup guide](Installing-Minikube-for-local-testing-of-Kubernetes-deployments)
+- [Kubernetes configuration](Kubernetes-Deployment-Guide#configuration-for-all-kubernetes-deployments) completed
+- [Minikube installed](Installing-Minikube-for-local-testing-of-Kubernetes-deployments)
 - Kubernetes cluster running via Minikube
 - Helm 3.x installed
 - kubectl configured and connected to your Minikube cluster
 
-## Building and Testing Images Locally
+## Build and test images locally
 
 Two options for getting locally built images into Minikube:
 
-### Option 1: Build Directly in Minikube (Faster)
+### Option 1: Build directly in Minikube (faster)
 
 ```bash
 # Configure Docker to use Minikube's Docker daemon
@@ -28,7 +27,7 @@ minikube ssh -- docker images | grep iqgeo
 **Advantages**: Faster, images are immediately available in Minikube  
 **Considerations**: May encounter memory constraints on larger builds
 
-### Option 2: Build Externally and Load
+### Option 2: Build externally and load
 
 ```bash
 # Build images using your local Docker daemon (not Minikube's)
@@ -41,9 +40,9 @@ minikube ssh -- docker images | grep iqgeo
 **Advantages**: No memory constraints from Minikube VM  
 **Considerations**: Requires additional image transfer step
 
-## Deployment
+## Deploy the application
 
-### 1. Configure Minikube Values
+### Step 1: Configure Minikube values
 
 Use the example `values-minikube.yaml` file in the template as a starting point. Ensure your values file includes these settings:
 
@@ -65,21 +64,21 @@ These settings ensure:
 
 **Important**: Do not set `image.projectRegistry` when using locally built images. The chart will use unqualified image names which Minikube will resolve from its local Docker daemon.
 
-### 2. Namespace Setup
+### Step 2: Set up the namespace
 
 ```bash
 kubectl create namespace default --dry-run=client -o yaml | kubectl apply -f -
 kubectl config set-context --current --namespace=default
 ```
 
-### 3. Deploy the Application
+### Step 3: Deploy the application
 
 ```bash
 # Deploy development version with PostgreSQL and Keycloak subcharts
 helm upgrade --install iqgeo oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform-dev --devel -f ./deployment/helm/values.yaml
 ```
 
-### 4. Enable Ingress Access
+### Step 4: Enable ingress access
 
 ```bash
 # Enable LoadBalancer support
@@ -88,7 +87,7 @@ minikube tunnel
 
 The application will be accessible at `https://platform.iqgeo.localhost` or your configured ingress hostname.
 
-### 5. Monitor Deployment
+### Step 5: Monitor the deployment
 
 ```bash
 # View pod status
@@ -100,7 +99,7 @@ minikube dashboard
 
 ## Troubleshooting
 
-### Ingress Issues
+### Ingress issues
 
 1. Ensure ingress addon is enabled:
 ```bash
@@ -117,7 +116,7 @@ minikube tunnel
 kubectl get pods -n ingress-nginx
 ```
 
-### Image Issues
+### Image issues
 
 If pods fail to pull images:
 
@@ -133,7 +132,7 @@ kubectl describe pod <pod-name>
 ./deployment/helm/minikube_image_load.sh
 ```
 
-### Pod Debugging
+### Debug pods
 
 ```bash
 # Check pod events and logs
