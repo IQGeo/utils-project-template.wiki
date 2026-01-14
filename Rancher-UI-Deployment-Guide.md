@@ -71,7 +71,7 @@ In Rancher, navigate to your namespace and go to **Storage** → **Secrets**.
 1. Click **Create**.
 
 ### Step 4: Deploy the application
- > **Tip**: If you already installed IQGeo and want to update (upgrade), follow the steps in the section [Update (upgrade) the deployment](#update-the-deployment).
+ > **Tip**: If you already installed IQGeo and want to update (upgrade), follow the steps in the section [Update the deployment](#update-the-deployment).
 
 1. Go to your cluster and navigate to **Apps** → **Charts**.
 1. In the **Filter** field, search for `iqgeo-platform`.
