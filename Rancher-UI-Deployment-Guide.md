@@ -79,7 +79,7 @@ In Rancher, navigate to your namespace and go to **Storage** → **Secrets**.
 1. Click **Create**.
 
 ### Step 4: Deploy the application
- > **Tip**: If you already installed IQGeo and want to update (upgrade) the application, follow the steps in the section [Deployment updates](#deployment-updates).
+> **Tip**: If you already installed IQGeo and want to update (upgrade) the application, follow the steps in the section [Deployment updates](#deployment-updates).
 
 1. Go to your cluster and navigate to **Apps → Charts**.
 1. In the **Filter** field, search for `iqgeo-platform`.
@@ -168,9 +168,7 @@ If you need to restart pods without changing configuration:
 
 1. Go to **Workloads → Deployments**.
 1. Click the deployment.
-1. Click **⋮ → **Redeploy**.<!--Luís, this is the only option available from the menu, I didn't see anything about a rolling restart in the UI, but there is a CLI way to do that. Should we document the command line?-->
+1. Click **⋮ → Redeploy**.<!--Luís, this is the only option available from the menu, I didn't see anything about a rolling restart in the UI, but there is a CLI way to do that. Should we document the command line?-->
   
    Pods restart one at a time.
 
-
- 
