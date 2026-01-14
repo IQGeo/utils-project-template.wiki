@@ -1,8 +1,9 @@
-This guide covers deploying the IQGeo Platform using the Rancher UI instead of command-line tools.
+This guide covers deploying IQGeo using the Rancher UI instead of command-line tools.
 
 
 ## Prerequisites
 
+- [Project configuration](https://github.com/IQGeo/utils-project-template/blob/master/README.md#configure-the-project) completed
 - [Kubernetes configuration](Kubernetes-Deployment-Guide#configuration-for-all-kubernetes-deployments) completed
 - Access to Rancher cluster management interface
 - Target Kubernetes cluster connected to Rancher
@@ -58,7 +59,7 @@ In Rancher, navigate to your namespace and go to **Storage** → **Secrets**.
 
 ### Step 3: Add the Helm chart repository
 
-> **Note**: This step is only required if you are adding IQGeo to your cluster for the first time and have not yet added the Helm chart. To check for the Helm chart, follow steps 1 and 2 in the section [Step 4: Deploy the application](#step-4-deploy-the-application).
+> **Note**: This step is only required if you are adding IQGeo to your cluster for the first time and haven't added the Helm chart yet. To check for the Helm chart, follow steps 1 and 2 in the section [Step 4: Deploy the application](#step-4-deploy-the-application).
 
 1. Go to your cluster and navigate to **Apps**.
 1. Go to **Repositories**.
@@ -71,9 +72,9 @@ In Rancher, navigate to your namespace and go to **Storage** → **Secrets**.
 1. Click **Create**.
 
 ### Step 4: Deploy the application
- > **Tip**: If you already installed IQGeo and want to update (upgrade), follow the steps in the section [Update the deployment](#update-the-deployment).
+ > **Tip**: If you already installed IQGeo and want to update (upgrade) the application, follow the steps in the section [Update the deployment](#update-the-deployment).
 
-1. Go to your cluster and navigate to **Apps** → **Charts**.
+1. Go to your cluster and navigate to **Apps → Charts**.
 1. In the **Filter** field, search for `iqgeo-platform`.
 1. Click on the `iqgeo-platform` chart.
 1. Click **Install**.  
@@ -81,80 +82,75 @@ In Rancher, navigate to your namespace and go to **Storage** → **Secrets**.
    - **Namespace**: Select your target namespace.
    - **Name**: `iqgeo`.
 1. Click **Next**.
-1. Copy your `values-<env>.yaml` content into the YAML editor.
-     - Or use **Edit as YAML** to paste the entire values file.
+1. Click **Edit YAML** and copy your `values-<env>.yaml` content into the YAML editor.
 1. Click **Install**.
 
 ### Step 5: Verify deployment
 
 #### Check pods
 
-1. Navigate to your namespace.
-1. Go to **Workload** → **Pods**.
-1. Verify pods are in **Running** state.
-1. Click on pods to view logs and details.
+1. Navigate to your namespace (**Cluster → Projects/Namespaces**).
+1. Go to **Workload → Pods**.
+1. Verify pods are in the **Running** state.
+1. Click a pod to [view details and logs](#view-pod-logs) for that pod.
 
 #### Check services
 
-1. Go to **Service Discovery** → **Services**.
-1. Verify services are created and have cluster IPs assigned.
+1. Go to **Service Discovery → Services**.
+1. Verify services are **Active** and of type **Cluster IP** assigned.
 
 #### Check ingress
 
-1. Go to **Service Discovery** → **Ingress**.
-1. Verify ingress rules are created.
-1. Check the ingress host names resolve correctly.
+1. Go to **Service Discovery → Ingresses**.
+1. Verify ingress rules are created and **Active**.
+1. Check that the ingress host names resolve correctly (click to check these).
 
-#### View logs
-
-1. Select a pod from **Workload** → **Pods**.
-1. Click on the pod name.
-1. Go to **Logs** tab to view container logs.
-
-### Step 6: View chart values
+### Step 6: View chart values <!--Why would I want to do this?-->
 
 To see all available values for the chart:
 
-1. Go to **Apps** → **Installed Apps**.
-1. Click on your `iqgeo` release.
-1. Go to **Chart Values** or **Edit YAML** to see the rendered values.
+1. Go to **Apps → Installed Apps**.
+1. Click your `iqgeo` app.
+1. Click **Values YAML** to see the rendered values.
 
 ## Update the deployment
 
-1. Go to **Apps** → **Installed Apps**.
-1. Find your `iqgeo` release.
-1. Click **⋮** (menu) → **Edit**.
-1. Update values in the YAML editor.
-1. Click **Save** or **Upgrade**.
+1. Go to **Apps → Installed Apps**.
+1. Click your `iqgeo` app.
+1. Click **⋮** (menu) **→ Edit/Upgrade**.
+1. Click **Next**.
+1. Click **Edit YAML** and copy your `values-<env>.yaml` content into the YAML editor.
+1. To check your changes, click **Compare Changes**.
+1. Click **Update**.
 
 ## Troubleshooting
 
-### Viewing pod logs
+### View pod logs
 
 1. **Workload** → **Pods**.
 1. Select the problematic pod.
-1. Go to **Logs** tab.
-1. Use **Previous** to view logs from crashed containers.
+1. Click **⋮** (menu) **→ View Logs**.
+1. Select **Use Previous Container** to view logs from crashed containers.
 
-### Checking events
+### Check events
 
 1. Select a pod or workload.
 1. Go to **Events** tab to see recent events.
 1. Look for error messages or warnings.
 
-### Inspecting secrets
+### Inspect secrets
 
 1. Go to **Storage** → **Secrets**.
 1. Click on the secret name to view its contents.
 1. Verify values are correct (base64 decoded in Rancher).
 
-### Checking resource status
+### Check resource status
 
 1. Go to **Cluster** → **Nodes** to check node health.
 1. Go to **Cluster** → **Namespaces** to check namespace quotas.
 1. Use **Monitoring** for CPU/Memory usage graphs.
 
-### Rolling updates
+### Restart pods (rolling updates)
 
 If you need to restart pods without changing configuration:
 
@@ -163,9 +159,7 @@ If you need to restart pods without changing configuration:
 1. Click **⋮** → **Roll Restart**.
 1. Pods will restart one at a time.
 
-## Multi-cluster deployments
-
-To deploy to multiple clusters via Rancher:
+## Deploy to multiple clusters
 
 1. Go to **Home** → **Local** (or select your cluster).
 2. Switch between clusters using the dropdown at top-left.
