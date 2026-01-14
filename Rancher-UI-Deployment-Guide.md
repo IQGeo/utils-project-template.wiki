@@ -1,5 +1,12 @@
 This guide covers deploying IQGeo using the Rancher UI instead of command-line tools.
 
+## Contents
+
+- [Prerequisites](#prerequisites)
+- [Deployment steps](#deployment-steps)
+- [Deployment updates](#deployment-updates)
+- [Multi-cluster deployment](#multi-cluster-deployment)
+- [Troubleshooting](#troubleshooting)
 
 ## Prerequisites
 
@@ -72,7 +79,7 @@ In Rancher, navigate to your namespace and go to **Storage** → **Secrets**.
 1. Click **Create**.
 
 ### Step 4: Deploy the application
- > **Tip**: If you already installed IQGeo and want to update (upgrade) the application, follow the steps in the section [Update the deployment](#update-the-deployment).
+ > **Tip**: If you already installed IQGeo and want to update (upgrade) the application, follow the steps in the section [Deployment updates](#deployment-updates).
 
 1. Go to your cluster and navigate to **Apps → Charts**.
 1. In the **Filter** field, search for `iqgeo-platform`.
@@ -113,7 +120,7 @@ To see all available values for the chart:
 1. Click your `iqgeo` app.
 1. Click **Values YAML** to see the rendered values.
 
-## Update the deployment
+## Deployment updates
 
 1. Go to **Apps → Installed Apps**.
 1. Click your `iqgeo` app.
@@ -122,6 +129,11 @@ To see all available values for the chart:
 1. Click **Edit YAML** and copy your `values-<env>.yaml` content into the YAML editor.
 1. To check your changes, click **Compare Changes**.
 1. Click **Update**.
+
+## Multi-cluster deployment
+
+To deploy to multiple clusters, repeat the [deployment steps](#deployment-steps) for each cluster. To switch between clusters, use the dropdown at top-left.
+> **Note**: Use the same values file to maintain consistency.
 
 ## Troubleshooting
 
@@ -160,9 +172,5 @@ If you need to restart pods without changing configuration:
   
    Pods restart one at a time.
 
-## Deploy to multiple clusters
-
-To deploy to multiple clusters, repeat the [deployment steps](#deployment-steps) for each cluster. To switch between clusters, use the dropdown at top-left.
-> **Note**: Use the same values file to maintain consistency.
 
  
