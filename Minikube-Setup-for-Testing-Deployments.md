@@ -1,19 +1,28 @@
 This guide covers setting up the IQGeo Platform on Minikube for testing deployments locally.
 
-> **Prerequisites**: Complete the [Configuration](Kubernetes-Deployment-Guide#configuration-required-for-all-deployments) section first.
+## Contents
+
+- [Prerequisites](#prerequisites)
+- [Build and test images locally](#build-and-test-images-locally)
+- [Deploy the application](#deploy-the-application)
+- [Troubleshooting](#troubleshooting)
+- [Common Minikube commands](#common-minikube-commands)
 
 ## Prerequisites
 
-- [Minikube setup guide](Installing-Minikube-for-local-testing-of-Kubernetes-deployments)
+- [Kubernetes configuration](Kubernetes-Deployment-Guide#configuration-for-all-kubernetes-deployments) completed
+- [Minikube installed](Installing-Minikube-for-local-testing-of-Kubernetes-deployments)
 - Kubernetes cluster running via Minikube
 - Helm 3.x installed
 - kubectl configured and connected to your Minikube cluster
 
-## Building and Testing Images Locally
+## Build and test images locally
 
-Two options for getting locally built images into Minikube:
+You have two options for getting locally built images into Minikube:
+- [Build directly in Minikube](#option-1-build-directly-in-minikube-faster)
+- [Build externally and load into Minikube](#option-2-build-externally-and-load)
 
-### Option 1: Build Directly in Minikube (Faster)
+### Option 1: Build directly in Minikube (faster)
 
 ```bash
 # Configure Docker to use Minikube's Docker daemon
@@ -25,10 +34,10 @@ eval $(minikube docker-env)
 minikube ssh -- docker images | grep iqgeo
 ```
 
-**Advantages**: Faster, images are immediately available in Minikube  
-**Considerations**: May encounter memory constraints on larger builds
+- **Advantages**: Faster and immediately available in Minikube
+- **Limitations**: Limited by Minikube VM memory constraints
 
-### Option 2: Build Externally and Load
+### Option 2: Build externally and load
 
 ```bash
 # Build images using your local Docker daemon (not Minikube's)
@@ -38,32 +47,33 @@ minikube ssh -- docker images | grep iqgeo
 ./deployment/helm/minikube/minikube_image_load.sh
 ```
 
-**Advantages**: No memory constraints from Minikube VM  
-**Considerations**: Requires additional image transfer step
+- **Advantages**: No memory constraints
+- **Limitations**: Requires additional image transfer step
 
-## Deployment
+## Deploy the application
 
-### 1. Configure Minikube Values
+### Step 1: Configure Minikube values
 
 Use the example `values-minikube.yaml` file in the template as a starting point and update it as needed. Ensure `global.domain` is set to `iqgeo.localhost` in your values file.
+Use the example `values-minikube.yaml` file in the project template as a starting point (deployment/helm/minikube). Ensure `global.domain` is set to `iqgeo.localhost` in your values file.
 
-**Important**: Do not set `image.projectRegistry` when using locally built images. The chart will use unqualified image names which Minikube will resolve from its local Docker daemon.
+>**Important**: Do not set `image.projectRegistry` in `values-minikube.yaml` when using locally built images. The chart uses unqualified image names (names without registry paths), which Minikube resolves from its local Docker daemon.
 
-### 2. Namespace Setup
+### Step 2: Set up the namespace
 
 ```bash
 kubectl create namespace default --dry-run=client -o yaml | kubectl apply -f -
 kubectl config set-context --current --namespace=default
 ```
 
-### 3. Deploy the Application
+### Step 3: Deploy the application
 
 ```bash
 # Deploy development version with PostgreSQL and Keycloak subcharts
 helm upgrade --install iqgeo oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform-dev --devel -f ./deployment/helm/minikube/values-minikube.yaml
 ```
 
-### 4. Enable Ingress Access
+### Step 4: Enable ingress access
 
 ```bash
 # Enable LoadBalancer support
@@ -72,7 +82,7 @@ sudo minikube tunnel
 
 The application will be accessible at `https://platform.iqgeo.localhost` or your configured ingress hostname.
 
-### 5. Monitor Deployment
+### Step 5: Monitor the deployment
 
 ```bash
 # View pod status
@@ -84,14 +94,14 @@ minikube dashboard
 
 ## Troubleshooting
 
-### Ingress Issues
+### Ingress issues
 
-1. Ensure ingress addon is enabled:
+1. Ensure the ingress addon is enabled:
 ```bash
 minikube addons list | grep ingress
 ```
 
-2. Ensure tunnel is running:
+2. Verify the tunnel is running:
 ```bash
 sudo minikube tunnel
 ```
@@ -101,7 +111,7 @@ sudo minikube tunnel
 kubectl get pods -n ingress-nginx
 ```
 
-### Image Issues
+### Image issues
 
 If pods fail to pull images:
 
@@ -117,7 +127,7 @@ kubectl describe pod <pod-name>
 ./deployment/helm/minikube_image_load.sh
 ```
 
-### Pod Debugging
+### Debug pods
 
 ```bash
 # Check pod events and logs
@@ -129,7 +139,7 @@ kubectl top nodes
 kubectl top pods
 ```
 
-## Common Commands
+## Common Minikube commands
 
 ```bash
 # Start Minikube
