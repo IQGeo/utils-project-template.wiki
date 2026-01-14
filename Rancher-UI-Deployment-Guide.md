@@ -117,7 +117,7 @@ To see all available values for the chart:
 
 1. Go to **Apps → Installed Apps**.
 1. Click your `iqgeo` app.
-1. Click **⋮** (menu) **→ Edit/Upgrade**.
+1. Click **⋮ → Edit/Upgrade**.
 1. Click **Next**.
 1. Click **Edit YAML** and copy your `values-<env>.yaml` content into the YAML editor.
 1. To check your changes, click **Compare Changes**.
@@ -129,39 +129,40 @@ To see all available values for the chart:
 
 1. **Workload** → **Pods**.
 1. Select the problematic pod.
-1. Click **⋮** (menu) **→ View Logs**.
+1. Click **⋮ → View Logs**.
 1. Select **Use Previous Container** to view logs from crashed containers.
 
 ### Check events
 
-1. Select a pod or workload.
-1. Go to **Events** tab to see recent events.
+1. Click a pod or workload.
+1. Click **Recent Events** to see a list of recent events.
 1. Look for error messages or warnings.
 
 ### Inspect secrets
 
-1. Go to **Storage** → **Secrets**.
+1. Go to **Storage → Secrets**.
 1. Click on the secret name to view its contents.
-1. Verify values are correct (base64 decoded in Rancher).
+1. Verify values are correct (base64 decoded in Rancher). Use the options at the top right to show or hide sensitive values.
 
 ### Check resource status
 
-1. Go to **Cluster** → **Nodes** to check node health.
-1. Go to **Cluster** → **Namespaces** to check namespace quotas.
-1. Use **Monitoring** for CPU/Memory usage graphs.
+1. Go to **Cluster → Nodes** to check node health.
+1. Go to **Cluster → Projects/Namespaces → `<your-namespace>` → Config** to check container resource limits. To change the limits, click **⋮ → Edit Config**.
+1. To view CPU/Memory usage graphs, go to **Monitoring** and click a graph type.<!--None of these are available to me, but I see some there-->
 
 ### Restart pods (rolling updates)
 
 If you need to restart pods without changing configuration:
 
-1. Go to **Workload** → **Deployments**.
-1. Select the deployment.
-1. Click **⋮** → **Roll Restart**.
-1. Pods will restart one at a time.
+1. Go to **Workloads → Deployments**.
+1. Click the deployment.
+1. Click **⋮ → **Redeploy**.<!--Luís, this is the only option available from the menu, I didn't see anything about a rolling restart in the UI, but there is a CLI way to do that. Should we document the command line?-->
+  
+   Pods restart one at a time.
 
 ## Deploy to multiple clusters
 
-1. Go to **Home** → **Local** (or select your cluster).
-2. Switch between clusters using the dropdown at top-left.
-3. Repeat deployment steps for each cluster.
-4. Use the same values file to maintain consistency.
+To deploy to multiple clusters, repeat the [deployment steps](#deployment-steps) for each cluster. To switch between clusters, use the dropdown at top-left.
+> **Note**: Use the same values file to maintain consistency.
+
+ 
