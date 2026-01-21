@@ -23,11 +23,11 @@ Module dependencies
 |                             | 7.0.2.3 | platform       | >=7.0              |
 | gas                         | 1.2     | platform       | >=7.2              |
 | workflow_manager            | 4.2     | platform       | >=7.4              |
-|                             |         | groups         | >=1.0.1            |
+|                             |         | groups         | >=1.0              |
 |                             | 4.1     | platform       | >=7.3              |
-|                             |         | groups         | >=1.0.1            |
+|                             |         | groups         | >=1.0              |
 |                             | 4.0     | platform       | >=7.2              |
-|                             |         | groups         | >=1.0.1            |
+|                             |         | groups         | >=1.0              |
 |                             | 3.1     | platform       | >=7.2              |
 |                             |         | groups         | >=1.0              |
 |                             | 7.0.3.0 | platform       | >=7.1              |
