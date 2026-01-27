@@ -1,0 +1,375 @@
+# Upgrade from v2.x to v3.0
+
+> **Note:** This guide is for upgrading the IQGeo Platform Helm chart for Kubernetes deployments. See the [Kubernetes-Deployment-Guide](Kubernetes-Deployment-Guide) for general deployment information.
+
+## Table of Contents
+
+- [Upgrade from v2.x to v3.0](#upgrade-from-v2x-to-v30)
+  - [Table of Contents](#table-of-contents)
+  - [Overview](#overview)
+  - [Breaking Changes](#breaking-changes)
+    - [1. Database Configuration Structure](#1-database-configuration-structure)
+    - [2. Redis Configuration Structure](#2-redis-configuration-structure)
+    - [3. Appserver Configuration](#3-appserver-configuration)
+    - [4. Worker Configuration](#4-worker-configuration)
+    - [5. CronJob Configuration](#5-cronjob-configuration)
+  - [New Features](#new-features)
+    - [1. Path-Based Routing for Appservers](#1-path-based-routing-for-appservers)
+    - [2. Simplified CronJob Customization](#2-simplified-cronjob-customization)
+    - [3. Global Configuration Sections](#3-global-configuration-sections)
+    - [4. Enhanced Secret Management](#4-enhanced-secret-management)
+  - [Migration Steps](#migration-steps)
+    - [Step 1: Create Kubernetes Secrets](#step-1-create-kubernetes-secrets)
+    - [Step 2: Update values.yaml](#step-2-update-valuesyaml)
+    - [Step 3: Update CronJob Configuration](#step-3-update-cronjob-configuration)
+    - [Step 4: Test Deployment](#step-4-test-deployment)
+  - [Rollback](#rollback)
+  - [Additional Resources](#additional-resources)
+  - [Support](#support)
+
+## Overview
+
+Version 3.0 introduces significant architectural improvements with better configuration management, streamlined cronjobs, and enhanced support for multi-deployment scenarios.
+
+## Breaking Changes
+
+### 1. Database Configuration Structure
+
+**Old (v2.x):**
+```yaml
+platform:
+  db:
+    db_host: mydb.example.com
+    db_port: 5432
+    db_user: postgres
+    db_pass: password
+    db_instance: iqgeo
+```
+
+**New (v3.0):**
+```yaml
+global:
+  db:
+    host: mydb.example.com
+    port: 5432
+    name: iqgeo
+    auth:
+      existingSecret:
+        enabled: true
+        secretName: db-credentials
+        usernameKey: username
+        passwordKey: password
+```
+
+**Migration:**
+- Database configuration moved to `global.db` section
+- Credentials should now use Kubernetes secrets via `auth.existingSecret`
+- Field names normalized: `db_host` → `host`, `db_instance` → `name`
+
+### 2. Redis Configuration Structure
+
+**v3.0 now deploys Redis by default via a subchart.** No configuration needed for internal Redis.
+
+**If using external Redis:**
+```yaml
+redis:
+  enabled: false  # Disable internal Redis
+
+global:
+  redis:
+    host: redis.example.com  # Your external Redis host
+    port: 6379
+    auth:
+      enabled: true
+      secretName: redis-credentials
+      secretPasswordKey: password
+    handleOlderPlatformVersions: true  # Only for Platform < 7.4.10 (generates URLs with embedded passwords)
+```
+
+**Migration:**
+- Chart now deploys Redis by default
+- For external Redis: set `redis.enabled: false` and configure `global.redis`
+- `handleOlderPlatformVersions: true` only needed for Platform < 7.4.10
+
+### 3. Appserver Configuration
+
+**Old (v2.x):**
+```yaml
+platform:
+  # Main platform configuration
+
+specialDeployment1:
+  enabled: true
+  # Configuration for additional deployment
+```
+
+**New (v3.0):**
+```yaml
+# Default configuration
+appserver:
+  enabled: true
+  image:
+    repository: iqgeo-myproj-appserver
+  # ... other defaults
+
+# Deployment definitions
+appserverGroups:
+  - name: default-appserver
+
+  - name: custom-appserver
+    path: /modules/custom
+    resources:
+      limits:
+        cpu: 2000m
+```
+
+**Migration:**
+- **Breaking**: `specialDeployment1`, `specialDeployment2`, etc. sections are replaced by `appserverGroups` array
+- Default configuration in `appserver` section
+- Actual deployments defined in `appserverGroups` array
+- Each deployment can override any default setting
+- New `path` property for ingress-based traffic routing
+- Multiple appservers can now be defined in a single, consistent structure
+
+### 4. Worker Configuration
+
+**New Structure (v3.0):**
+```yaml
+# Default configuration
+worker:
+  enabled: true
+  taskQueues: []
+  taskWorkers: 2
+  # ... other defaults
+
+# Deployment definitions
+workerGroups:
+  - name: worker
+    taskWorkers: 4
+```
+
+**Migration:**
+- Similar pattern to appserverGroups
+- Each worker can process specific task queues
+- Better support for specialized worker pools
+- Workers with empty `taskQueues` list process all queues not assigned to other workers
+
+### 5. CronJob Configuration
+
+**v3.0 introduces simplified custom cronjob creation:**
+
+```yaml
+# Default configuration for all cronjobs
+cronjob:
+  enabled: true
+  resources:
+    limits:
+      cpu: 1000m
+      memory: 1Gi
+  includeSharedData: true
+
+# Built-in and custom cronjobs
+cronjobs:
+  # Built-in cronjobs (maintain, dbVacuum, replicationExport, etc.)
+  maintain:
+    schedule: "30 03 * * *"
+    maintains: "transaction_logs usage_stats replicas statistics"
+    includeSharedData: false
+  
+  # Custom cronjobs - just add to the dict!
+  customCleanup:
+    schedule: "0 2 * * *"
+    command:
+      - /bin/bash
+      - -c
+      - |
+        echo "Running cleanup"
+        # Your commands here
+    resources:
+      limits:
+        cpu: 500m
+        memory: 512Mi
+```
+
+**Key Improvements:**
+- **Easy customization**: Add custom cronjobs directly to the `cronjobs` dict
+- **Shared defaults**: Common settings in `cronjob` section inherited by all jobs
+- **Flexible commands**: Use `commandRef` for predefined commands or `command` for inline scripts
+- **Per-job overrides**: Override any default setting per cronjob
+- CronJob names automatically normalized to kebab-case for Kubernetes compliance
+
+## New Features
+
+### 1. Path-Based Routing for Appservers
+
+You can now route different URL paths to different appserver deployments:
+
+```yaml
+appserverGroups:
+  - name: default-appserver
+  - name: comms-appserver
+    path: /modules/comms
+  - name: customer-appserver
+    path: /modules/customer
+```
+
+### 2. Simplified CronJob Customization
+
+```yaml
+cronjobs:
+  maintain:
+    maintains: "transaction_logs usage_stats"
+  customCleanup:
+    enabled: true
+    schedule: "0 2 * * *"
+    command:
+      - /bin/bash
+      - -c
+      - |
+        # Your custom commands
+```
+
+### 3. Global Configuration Sections
+
+Common configuration now lives in `global` section and is automatically shared across all resources:
+- `global.db` - Database connection
+- `global.redisClient` - Redis/cache configuration
+
+### 4. Enhanced Secret Management
+
+All sensitive configuration now supports Kubernetes secrets:
+- Database credentials via `global.db.auth.existingSecret`
+- Redis passwords via `global.redisClient.auth.secretName`
+- OIDC secrets via dedicated secret references
+
+## Migration Steps
+
+### Step 1: Create Kubernetes Secrets
+
+Create secrets for database and Redis credentials:
+
+```bash
+# Database credentials
+kubectl create secret generic db-credentials \
+  --from-literal=username="postgres" \
+  --from-literal=password="<your-password>" \
+  -n <your-namespace>
+
+# Redis credentials (if using external Redis with auth)
+kubectl create secret generic redis-credentials \
+  --from-literal=password="<redis-password>" \
+  -n <your-namespace>
+```
+
+### Step 2: Update values.yaml
+
+Convert your v2.x values.yaml to v3.0 structure:
+
+```yaml
+# Old v2.x example
+platform:
+  db:
+    db_host: mydb.example.com
+    db_port: 5432
+    db_user: postgres
+    db_pass: mypassword
+    db_instance: iqgeo
+  appcache:
+    type: redis
+    host: redis.example.com
+
+# New v3.0 equivalent
+global:
+  db:
+    host: mydb.example.com
+    port: 5432
+    name: iqgeo
+    auth:
+      existingSecret:
+        enabled: true
+        secretName: db-credentials
+        usernameKey: username
+        passwordKey: password
+  redis:
+    host: redis.example.com
+    port: 6379
+    auth:
+      enabled: true
+      secretName: redis-credentials
+      secretPasswordKey: password
+
+appserverGroups:
+  - name: default-appserver
+```
+
+### Step 3: Update CronJob Configuration
+
+Convert cronjob configuration to new dict-based structure:
+
+```yaml
+# Set defaults for all cronjobs
+cronjob:
+  resources:
+    limits:
+      cpu: 1000m
+      memory: 1Gi
+
+# Configure individual cronjobs
+cronjobs:
+  maintain:
+    enabled: true
+    maintains: "transaction_logs usage_stats replicas statistics"
+  dbVacuum:
+    enabled: true
+  replicationExport:
+    enabled: true  # or false if not using Anywhere
+```
+
+### Step 4: Test Deployment
+
+1. Test with dry-run:
+```bash
+helm upgrade --install iqgeo oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform \
+  --version 3.0.0 \
+  -f values.yaml \
+  --dry-run
+```
+
+2. Deploy to test environment:
+```bash
+helm upgrade --install iqgeo oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform \
+  --version 3.0.0 \
+  -f values.yaml \
+  -n <namespace>
+```
+
+3. Verify all resources:
+```bash
+kubectl get all -n <namespace>
+kubectl get cronjobs -n <namespace>
+kubectl get secrets -n <namespace>
+```
+
+## Rollback
+
+If you need to rollback to v2.x:
+
+```bash
+helm rollback iqgeo -n <namespace>
+```
+
+Or specify a specific revision:
+
+```bash
+helm rollback iqgeo <revision-number> -n <namespace>
+```
+
+## Additional Resources
+
+- [Kubernetes Deployment Guide](Kubernetes-Deployment-Guide) - Complete Kubernetes deployment documentation
+- [Rancher UI Deployment Guide](Rancher-UI-Deployment-Guide) - Deployment via Rancher UI
+- IQGeo Platform Helm chart repository - Contains example configurations and annotated values.yaml
+
+## Support
+
+For issues or questions about upgrading, please contact the IQGeo Platform team.
