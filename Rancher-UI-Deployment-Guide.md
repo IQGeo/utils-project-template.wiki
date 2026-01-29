@@ -89,8 +89,33 @@ In Rancher, navigate to your namespace and go to **Storage** → **Secrets**.
    - **Namespace**: Select your target namespace.
    - **Name**: `iqgeo`.
 1. Click **Next**.
-1. Click **Edit YAML** and copy your `values-<env>.yaml` content into the YAML editor.
+1. The installation form will present configuration options. Fill in the required fields for your environment.
 1. Click **Install**.
+
+**For advanced customization or environment-specific overrides:**
+
+If you have environment-specific values (e.g., `values-prod.yaml`) that you want to use:
+
+1. Before clicking **Install** in step 7 above, click **Edit as YAML**.
+1. The YAML editor will show the merged configuration. You can add or modify values here as needed.
+1. Keep changes to only the values you actually need to override—avoid pasting the entire default values file.
+1. Click **Install**.
+
+**Storing your configuration**
+
+Keep your environment-specific values in a separate Git repository (not with the chart) under version control:
+```
+your-org/iqgeo-config/
+├── values-prod.yaml
+├── values-staging.yaml
+└── values-dev.yaml
+```
+
+This allows you to:
+- Track all configuration changes in Git
+- Document environment-specific settings
+- Implement proper change management and reviews
+- Reproduce deployments consistently
 
 ### Step 5: Verify deployment
 
