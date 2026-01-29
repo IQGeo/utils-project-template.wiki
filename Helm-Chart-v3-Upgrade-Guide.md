@@ -17,7 +17,9 @@
     - [1. Path-Based Routing for Appservers](#1-path-based-routing-for-appservers)
     - [2. Simplified CronJob Customization](#2-simplified-cronjob-customization)
     - [3. Global Configuration Sections](#3-global-configuration-sections)
-    - [4. Enhanced Secret Management](#4-enhanced-secret-management)
+    - [4. Image Configuration](#4-image-configuration)
+    - [5. OIDC and JWT Authentication](#5-oidc-and-jwt-authentication)
+    - [6. Enhanced Secret Management](#6-enhanced-secret-management)
   - [Migration Steps](#migration-steps)
     - [Step 1: Create Kubernetes Secrets](#step-1-create-kubernetes-secrets)
     - [Step 2: Update values.yaml](#step-2-update-valuesyaml)
@@ -54,11 +56,9 @@ global:
     port: 5432
     name: iqgeo
     auth:
-      existingSecret:
-        enabled: true
-        secretName: db-credentials
-        usernameKey: username
-        passwordKey: password
+      existingSecret: db-credentials
+      usernameKey: username
+      passwordKey: password
 ```
 
 **Migration:**
@@ -76,7 +76,7 @@ redis:
   enabled: false  # Disable internal Redis
 
 global:
-  redis:
+  redisClient:
     host: redis.example.com  # Your external Redis host
     port: 6379
     auth:
@@ -233,9 +233,54 @@ cronjobs:
 
 Common configuration now lives in `global` section and is automatically shared across all resources:
 - `global.db` - Database connection
+- `global.hostname` and `global.dnsZone` - URL generation
 - `global.redisClient` - Redis/cache configuration
+- `global.imagePrefix` - Short project name used in image repository names
 
-### 4. Enhanced Secret Management
+### 4. Image Configuration
+
+Centralized image configuration with automatic repository name construction:
+
+```yaml
+global:
+  imagePrefix: myproj  # Used to generate: iqgeo-{imagePrefix}-appserver
+
+image:
+  projectRegistry: "harbor.delivery.iqgeo.cloud/myproj"  # where images are stored
+  tag: "latest"
+  pullPolicy: IfNotPresent
+  appserver:
+    # repository: "custom/path"  # Override if needed
+  tools:
+    # repository: "custom/path"  # Override if needed
+```
+
+### 5. OIDC and JWT Authentication
+
+Built-in support for OIDC and JWT authentication:
+
+```yaml
+appserver:
+  oidc:
+    enabled: true
+    issuer: "https://keycloak.example.com/auth/realms/master"
+    clientId: "iqgeo-oidc"
+    clientSecret:
+      secretName: "oidc-client-secret"
+      secretKey: "oidc-client-secret"
+    services: ["discovery","authorization","access_token","user_info","end_session","refresh_access_token"]
+    responseTypes: ["code"]
+    scopes: ["openid", "profile", "roles"]
+  
+  jwt:
+    enabled: false
+    issuer: ""
+    audience: ""
+    userNameClaim: ""
+    rolesClaim: ""
+```
+
+### 6. Enhanced Secret Management
 
 All sensitive configuration now supports Kubernetes secrets:
 - Database credentials via `global.db.auth.existingSecret`
@@ -259,6 +304,11 @@ kubectl create secret generic db-credentials \
 kubectl create secret generic redis-credentials \
   --from-literal=password="<redis-password>" \
   -n <your-namespace>
+
+# OIDC credentials (if using OIDC authentication)
+kubectl create secret generic oidc-client-secret \
+  --from-literal=oidc-client-secret="<client-secret>" \
+  -n <your-namespace>
 ```
 
 ### Step 2: Update values.yaml
@@ -280,17 +330,16 @@ platform:
 
 # New v3.0 equivalent
 global:
+  imagePrefix: myproj  # Short project name for image repositories
   db:
     host: mydb.example.com
     port: 5432
     name: iqgeo
     auth:
-      existingSecret:
-        enabled: true
-        secretName: db-credentials
-        usernameKey: username
-        passwordKey: password
-  redis:
+      existingSecret: db-credentials
+      usernameKey: username
+      passwordKey: password
+  redisClient:
     host: redis.example.com
     port: 6379
     auth:
