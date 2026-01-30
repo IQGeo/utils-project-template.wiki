@@ -83,22 +83,21 @@ In Rancher, navigate to your namespace and go to **Storage** → **Secrets**.
 
 1. Go to your cluster and navigate to **Apps → Charts**.
 1. In the **Filter** field, search for `iqgeo-platform`.
-1. Click on the `iqgeo-platform` chart.
+1. Click the `iqgeo-platform` chart.
 1. Click **Install**.  
 1. Configure:
    - **Namespace**: Select your target namespace.
    - **Name**: `iqgeo`.
 1. Click **Next**.
-1. The installation form will present configuration options. Fill in the required fields for your environment.
-1. Click **Install**.
+1. The installation form **Edit Options** tab displays configuration options. Fill in the required fields for your environment.
 
-**For advanced customization or environment-specific overrides:**
+   Do you have environment-specific customizations, such as values defined in a `values-prod.yaml` file?
 
-If you have environment-specific values (e.g., `values-prod.yaml`) that you want to use:
-
-1. Before clicking **Install** in step 7 above, click **Edit as YAML**.
-1. The YAML editor will show the merged configuration. You can add or modify values here as needed.
-1. Keep changes to only the values you actually need to override—avoid pasting the entire default values file.
+   * If *no*, go to step 8.
+   * If *yes*, click **Edit YAML** to use the YAML editor.
+   
+      The YAML editor displays the merged configuration for review and editing.
+      > **Note**: Change *only* the values you need to override—avoid pasting the entire default values file.
 1. Click **Install**.
 
 **Storing your configuration**
