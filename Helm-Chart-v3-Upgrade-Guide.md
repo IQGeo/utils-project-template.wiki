@@ -83,7 +83,7 @@ global:
       enabled: true
       secretName: redis-credentials
       secretPasswordKey: password
-    handleOlderPlatformVersions: true  # Only for Platform < 7.4.10 (generates URLs with embedded passwords)
+    handleOlderPlatformVersions: true  # For Platform < 7.4.10: generates Redis connection strings with embedded credentials instead of using Kubernetes secrets
 ```
 
 **Migration:**
@@ -257,7 +257,7 @@ The chart then automatically constructs image names by combining these values:
 
 In previous versions of the IQGeo Helm charts, you would explicitly specify each image:
 ```yaml
-# Standard approach (industry practice)
+# Previous approach
 image:
   appserver: harbor.delivery.iqgeo.cloud/myproj/iqgeo-appserver:7.2.4
   worker: harbor.delivery.iqgeo.cloud/myproj/iqgeo-worker:7.2.4
