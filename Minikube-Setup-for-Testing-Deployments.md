@@ -54,10 +54,28 @@ minikube ssh -- docker images | grep iqgeo
 
 ### Step 1: Configure Minikube values
 
-Use the example `values-minikube.yaml` file in the template as a starting point and update it as needed. Ensure `global.domain` is set to `iqgeo.localhost` in your values file.
 Use the example `values-minikube.yaml` file in the project template as a starting point (deployment/helm/minikube). Ensure `global.domain` is set to `iqgeo.localhost` in your values file.
 
->**Important**: Do not set `image.projectRegistry` in `values-minikube.yaml` when using locally built images. The chart uses unqualified image names (names without registry paths), which Minikube resolves from its local Docker daemon.
+**Image Configuration for local development:**
+The Helm chart uses IQGeo's custom prefix-based image naming model. For locally built images on Minikube:
+- Set `global.imagePrefix` to your project identifier (for example, `myproject`).
+- **Omit `image.projectRegistry`** when using locally built images.
+- The chart will use unqualified image names (names without a registry path) that Minikube resolves from its local Docker daemon.
+
+**Example configuration:**
+```yaml
+global:
+  imagePrefix: myproject
+  domain: iqgeo.localhost
+
+image:
+  tag: "latest"
+  # Do NOT set projectRegistry for local Minikube images
+  # When projectRegistry is omitted, the prefix model generates unqualified names:
+  # iqgeo-myproject-appserver:latest (instead of registry/iqgeo-myproject-appserver:latest)
+```
+
+This allows Minikube's Docker daemon to find images built locally via `./deployment/build_images.sh`. When you move to production deployments, you'll add `image.projectRegistry` to point to your actual container registry. <!--Luis, please check this paragraph.-->
 
 ### Step 2: Set up the namespace
 

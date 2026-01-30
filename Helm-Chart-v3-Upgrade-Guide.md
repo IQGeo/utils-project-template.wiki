@@ -235,25 +235,73 @@ Common configuration now lives in `global` section and is automatically shared a
 - `global.db` - Database connection
 - `global.hostname` and `global.dnsZone` - URL generation
 - `global.redisClient` - Redis/cache configuration
-- `global.imagePrefix` - Short project name used in image repository names
+- `global.imagePrefix` - IQGeo-specific: Short project identifier used in automated image naming. Use your organization or project name, for example.
 
-### 4. Image Configuration
+### 4. Image Configuration (IQGeo Prefix-Based Model)
 
-Centralized image configuration with automatic repository name construction:
+> **Note**: This section describes IQGeo's custom image naming approach, which simplifies configuration and reduces errors. It differs from other Kubernetes/Helm practices where image repositories are specified explicitly per component.
+
+#### Understanding the Prefix Model
+
+IQGeo's v3.0 chart uses a **prefix-based image naming pattern** where:
+- You provide a **short project identifier** (`imagePrefix`).
+- You specify your **container registry** path (`projectRegistry`).
+- You set a **version tag** (`tag`).
+
+The chart then automatically constructs image names by combining these values:
+```
+{projectRegistry}/iqgeo-{imagePrefix}-{component}:{tag}
+```
+
+#### How This Differs from Previous Versions
+
+In previous versions of the IQGeo Helm charts, you would explicitly specify each image:
+```yaml
+# Standard approach (industry practice)
+image:
+  appserver: harbor.delivery.iqgeo.cloud/myproj/iqgeo-appserver:7.2.4
+  worker: harbor.delivery.iqgeo.cloud/myproj/iqgeo-worker:7.2.4
+  tools: harbor.delivery.iqgeo.cloud/myproj/iqgeo-tools:7.2.4
+```
+
+IQGeo's new template instead uses an identifier to construct these names:
+```yaml
+# IQGeo prefix model
+global:
+  imagePrefix: myproj
+image:
+  projectRegistry: harbor.delivery.iqgeo.cloud/myproj
+  tag: 7.2.4
+```
+
+#### Configuration
 
 ```yaml
 global:
-  imagePrefix: myproj  # Used to generate: iqgeo-{imagePrefix}-appserver
+  imagePrefix: myproj      # Your project identifier
 
 image:
-  projectRegistry: "harbor.delivery.iqgeo.cloud/myproj"  # where images are stored
-  tag: "latest"
+  projectRegistry: "harbor.delivery.iqgeo.cloud/myproj"  # Registry path where images are stored
+  tag: "7.2.4"            # Version tag applied to all components
   pullPolicy: IfNotPresent
   appserver:
-    # repository: "custom/path"  # Override if needed
+    # repository: "custom/path"  # Optional: override for specific component
   tools:
-    # repository: "custom/path"  # Override if needed
+    # repository: "custom/path"  # Optional: override for specific component
 ```
+
+#### Generated Image Names
+
+With the configuration above, the chart constructs these image references:
+- `harbor.delivery.iqgeo.cloud/myproj/iqgeo-myproj-appserver:7.2.4`
+- `harbor.delivery.iqgeo.cloud/myproj/iqgeo-myproj-worker:7.2.4`
+- `harbor.delivery.iqgeo.cloud/myproj/iqgeo-myproj-tools:7.2.4`
+
+**Why This Prefix Model?**
+- **Single version source**: Update the tag once, all components update automatically.
+- **Consistency**: All images follow the same naming convention.
+- **Error reduction**: No manual image path specifications for each component.
+- **Easier maintenance**: Clear, predictable image names tied to your project identifier.
 
 ### 5. OIDC and JWT Authentication
 

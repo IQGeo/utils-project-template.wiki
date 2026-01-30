@@ -49,3 +49,43 @@ For details on modules with extra instructions, follow the documents below:
 ## Additional Development Workflows
 For details on additional development workflows, see the following document:
 * [Additional Development Workflows](Additional-Development-Workflows)
+
+## Key Concepts
+
+### Image Prefix Model (IQGeo v3.0+ Custom Pattern)
+
+IQGeo's Helm chart v3.0+ uses a custom **prefix-based image naming pattern** to simplify container image configuration.
+
+**Previous Helm approach**: Explicitly specify image repositories for each component.
+```yaml
+image:
+  appserver: harbor.../iqgeo-appserver:7.2.4
+  worker: harbor.../iqgeo-worker:7.2.4
+```
+
+**IQGeo custom prefix approach**: Provide a project identifier; chart automatically constructs image names.
+```yaml
+global:
+  imagePrefix: myproject
+image:
+  projectRegistry: harbor.../myproject
+  tag: 7.2.4
+```
+The system constructs names as: `{projectRegistry}/iqgeo-{imagePrefix}-{component}:{tag}`
+
+**Understanding the Model**:
+- `imagePrefix`: Your project/organization identifier (for example, `myproject`, `acme-corp`)
+- `projectRegistry`: Where your images are stored in your container registry
+- `tag`: Version applied to all components
+
+**Example**: With `imagePrefix: myproject`, `projectRegistry: harbor.delivery.iqgeo.cloud/myproject`, and `tag: 7.2.4`, the appserver image becomes: `harbor.delivery.iqgeo.cloud/myproject/iqgeo-myproject-appserver:7.2.4`
+
+**Benefits**:
+- Single version control point (update tag once, all components update)
+- Reduced configuration errors
+- Clear, consistent naming for all project images
+- Simpler upgrades and maintenance
+
+> **Note:** Instead of managing individual image paths, you're defining a project context that the template applies systematically.
+
+For more information, see the [Helm Chart v3.0 Upgrade Guide](Helm-Chart-v3-Upgrade-Guide#4-image-configuration-iqgeo-prefix-based-model).
