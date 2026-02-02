@@ -44,7 +44,7 @@ minikube ssh -- docker images | grep iqgeo
 ./deployment/build_images.sh
 
 # Load the built images into Minikube
-./deployment/helm/minikube/minikube_image_load.sh
+./deployment/minikube/minikube_image_load.sh
 ```
 
 - **Advantages**: No memory constraints
@@ -55,7 +55,7 @@ minikube ssh -- docker images | grep iqgeo
 ### Step 1: Configure Minikube values
 
 Use the example `values-minikube.yaml` file in the template as a starting point and update it as needed. Ensure `global.domain` is set to `iqgeo.localhost` in your values file.
-Use the example `values-minikube.yaml` file in the project template as a starting point (deployment/helm/minikube). Ensure `global.domain` is set to `iqgeo.localhost` in your values file.
+Use the example `values-minikube.yaml` file in the project template as a starting point (deployment/minikube). Ensure `global.domain` is set to `iqgeo.localhost` in your values file.
 
 >**Important**: Do not set `image.projectRegistry` in `values-minikube.yaml` when using locally built images. The chart uses unqualified image names (names without registry paths), which Minikube resolves from its local Docker daemon.
 
@@ -70,7 +70,7 @@ kubectl config set-context --current --namespace=default
 
 ```bash
 # Deploy development version with PostgreSQL and Keycloak subcharts
-helm upgrade --install iqgeo oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform-dev --devel -f ./deployment/helm/minikube/values-minikube.yaml
+helm upgrade --install iqgeo oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform-dev --devel -f ./deployment/minikube/values-minikube.yaml
 ```
 
 ### Step 4: Enable ingress access
@@ -124,7 +124,7 @@ kubectl describe pod <pod-name>
 
 # Rebuild and reload images
 ./deployment/build_images.sh
-./deployment/helm/minikube_image_load.sh
+./deployment/minikube_image_load.sh
 ```
 
 ### Debug pods

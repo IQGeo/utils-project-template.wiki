@@ -95,10 +95,10 @@ kubectl create secret generic oidc-client-secret \
 helm registry login harbor.delivery.iqgeo.cloud
 
 # Deploy production version (excludes PostgreSQL and Keycloak subcharts)
-helm upgrade --install iqgeo oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform -f ./deployment/helm/values-qa.yaml
+helm upgrade --install iqgeo oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform -f ./deployment/values-qa.yaml
 
 # Deploy development version with subcharts (for testing/Minikube setup)
-helm upgrade --install iqgeo oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform-dev --devel -f ./deployment/helm/values.yaml
+helm upgrade --install iqgeo oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform-dev --devel -f ./deployment/values.yaml
 ```
 
 ### Step 4: Verify the deployment
