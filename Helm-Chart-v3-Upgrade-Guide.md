@@ -17,7 +17,11 @@
     - [1. Path-Based Routing for Appservers](#1-path-based-routing-for-appservers)
     - [2. Simplified CronJob Customization](#2-simplified-cronjob-customization)
     - [3. Global Configuration Sections](#3-global-configuration-sections)
-    - [4. Image Configuration](#4-image-configuration)
+    - [4. Image Configuration (IQGeo Prefix-Based Model)](#4-image-configuration-iqgeo-prefix-based-model)
+      - [Understanding the Prefix Model](#understanding-the-prefix-model)
+      - [How This Differs from Previous Versions](#how-this-differs-from-previous-versions)
+      - [Configuration](#configuration)
+      - [Generated Image Names](#generated-image-names)
     - [5. OIDC and JWT Authentication](#5-oidc-and-jwt-authentication)
     - [6. Enhanced Secret Management](#6-enhanced-secret-management)
   - [Migration Steps](#migration-steps)
@@ -255,23 +259,31 @@ The chart then automatically constructs image names by combining these values:
 
 #### How This Differs from Previous Versions
 
-In previous versions of the IQGeo Helm charts, you would explicitly specify each image:
+In previous versions of the IQGeo Helm charts, you explicitly specified the image repository and there wasn't a clear convention for using the tools image. For example:
 ```yaml
 # Previous approach
 image:
-  appserver: harbor.delivery.iqgeo.cloud/myproj/iqgeo-appserver:7.2.4
-  worker: harbor.delivery.iqgeo.cloud/myproj/iqgeo-worker:7.2.4
-  tools: harbor.delivery.iqgeo.cloud/myproj/iqgeo-tools:7.2.4
+  repository: harbor.delivery.iqgeo.cloud/myproj/iqgeo-appserver:7.2.4
 ```
 
-IQGeo's new template instead uses an identifier to construct these names:
+IQGeo's new template instead uses an identifier to construct these names following a consistent pattern `iqgeo-{imagePrefix}-appserver` and `iqgeo-{imagePrefix}-tools`:
 ```yaml
-# IQGeo prefix model
+# IQGeo image prefix model 
 global:
   imagePrefix: myproj
 image:
   projectRegistry: harbor.delivery.iqgeo.cloud/myproj
   tag: 7.2.4
+```
+
+If your project generates images that do not follow this naming convention, you can still override individual image repositories:
+```yaml
+# Alternative approach, for when image names don't follow new convention
+image:
+  appserver: 
+    repository: harbor.delivery.iqgeo.cloud/myproj/iqgeo-appserver:7.2.4
+  tools: 
+    repository: harbor.delivery.iqgeo.cloud/myproj/iqgeo-tools:7.2.4
 ```
 
 #### Configuration
