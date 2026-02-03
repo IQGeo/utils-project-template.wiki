@@ -91,7 +91,7 @@ In Rancher, navigate to your namespace and go to **Storage** → **Secrets**.
 1. Click **Next**.
 1. The installation form **Edit Options** tab displays configuration options. Fill in the required fields for your environment.
 
-   Do you have environment-specific customizations, such as values defined in a `values-prod.yaml` file?
+   Do you have additional configuration requirements that are not available in the form?
 
    * If *no*, go to step 8.
    * If *yes*, click **Edit YAML** to use the YAML editor.
@@ -102,9 +102,9 @@ In Rancher, navigate to your namespace and go to **Storage** → **Secrets**.
 
 ### How to store your configuration
 
-Keep your environment-specific values in a separate Git repository (not with the chart) under version control:
+Keep your environment-specific values in the Git repository so it is under version control:
 ```
-your-org/iqgeo-config/
+deployment/
 ├── values-prod.yaml
 ├── values-staging.yaml
 └── values-dev.yaml

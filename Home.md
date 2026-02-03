@@ -59,8 +59,7 @@ IQGeo's Helm chart v3.0+ uses a custom **prefix-based image naming pattern** to 
 **Previous Helm approach**: Explicitly specify image repositories for each component.
 ```yaml
 image:
-  appserver: harbor.../iqgeo-appserver:7.2.4
-  worker: harbor.../iqgeo-worker:7.2.4
+  repository: harbor.../iqgeo-appserver:7.2.4
 ```
 
 **IQGeo custom prefix approach**: Provide a project identifier; chart automatically constructs image names.

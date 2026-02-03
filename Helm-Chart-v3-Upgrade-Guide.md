@@ -296,17 +296,12 @@ image:
   projectRegistry: "harbor.delivery.iqgeo.cloud/myproj"  # Registry path where images are stored
   tag: "7.2.4"            # Version tag applied to all components
   pullPolicy: IfNotPresent
-  appserver:
-    # repository: "custom/path"  # Optional: override for specific component
-  tools:
-    # repository: "custom/path"  # Optional: override for specific component
 ```
 
 #### Generated Image Names
 
 With the configuration above, the chart constructs these image references:
 - `harbor.delivery.iqgeo.cloud/myproj/iqgeo-myproj-appserver:7.2.4`
-- `harbor.delivery.iqgeo.cloud/myproj/iqgeo-myproj-worker:7.2.4`
 - `harbor.delivery.iqgeo.cloud/myproj/iqgeo-myproj-tools:7.2.4`
 
 **Why This Prefix Model?**
