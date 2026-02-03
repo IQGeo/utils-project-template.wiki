@@ -83,39 +83,38 @@ In Rancher, navigate to your namespace and go to **Storage** → **Secrets**.
 
 1. Go to your cluster and navigate to **Apps → Charts**.
 1. In the **Filter** field, search for `iqgeo-platform`.
-1. Click on the `iqgeo-platform` chart.
+1. Click the `iqgeo-platform` chart.
 1. Click **Install**.  
 1. Configure:
    - **Namespace**: Select your target namespace.
    - **Name**: `iqgeo`.
 1. Click **Next**.
-1. The installation form will present configuration options. Fill in the required fields for your environment.
+1. The installation form **Edit Options** tab displays configuration options. Fill in the required fields for your environment.
+
+   Do you have additional configuration requirements that are not available in the form?
+
+   * If *no*, go to step 8.
+   * If *yes*, click **Edit YAML** to use the YAML editor.
+   
+      The YAML editor displays the merged configuration for review and editing.
+      > **Note**: Change *only* the values you need to override—avoid pasting the entire default values file.
 1. Click **Install**.
 
-**For advanced customization or environment-specific overrides:**
+### How to store your configuration
 
-If you have environment-specific values (e.g., `values-prod.yaml`) that you want to use:
-
-1. Before clicking **Install** in step 7 above, click **Edit as YAML**.
-1. The YAML editor will show the merged configuration. You can add or modify values here as needed.
-1. Keep changes to only the values you actually need to override—avoid pasting the entire default values file.
-1. Click **Install**.
-
-**Storing your configuration**
-
-Keep your environment-specific values in a separate Git repository (not with the chart) under version control:
+Keep your environment-specific values in the Git repository so it is under version control:
 ```
-your-org/iqgeo-config/
+deployment/
 ├── values-prod.yaml
 ├── values-staging.yaml
 └── values-dev.yaml
 ```
 
 This allows you to:
-- Track all configuration changes in Git
-- Document environment-specific settings
-- Implement proper change management and reviews
-- Reproduce deployments consistently
+- Track all configuration changes in Git.
+- Document environment-specific settings.
+- Implement proper change management and reviews.
+- Reproduce deployments consistently.
 
 ### Step 5: Verify deployment
 

@@ -24,7 +24,14 @@ All deployments start with project configuration as described in the project tem
 
 1. The application uses a `values.yaml` file for configuration. This file is generated from values in `.iqgeorc.jsonc` as described in the project README file:  [Configure the project](https://github.com/IQGeo/utils-project-template/blob/master/README.md#configure-the-project).
 
-1. For different environments, create separate `values-<env>.yaml` files (qa, staging, production) and specify them during deployment.
+2. **Image configuration - IQGeo prefix model**: The Helm chart v3.0+ uses a custom prefix-based image naming approach. Unlike previous versions where you specify image repositories explicitly for each component, IQGeo's new template requires:
+   - `global.imagePrefix`: Your project/organization identifier (for example, `myproject`)
+   - `image.projectRegistry`: Your container registry path (for example, `harbor.delivery.iqgeo.cloud/myproject`)
+   - `image.tag`: Version tag (for example, `7.2.4`)
+   
+   The chart combines these to construct image names: `{projectRegistry}/iqgeo-{imagePrefix}-{component}:{tag}`. This pattern applies consistently across all components in the template. See [Helm Chart v3.0 Upgrade Guide](Helm-Chart-v3-Upgrade-Guide#4-image-configuration-iqgeo-prefix-based-model) for a detailed explanation and examples.
+
+3. For different environments, create separate `values-<env>.yaml` files (qa, staging, production) and specify them during deployment.
 
 >  **Tip:** If you need to define additional configuration options, you can see the full list of available values in the Helm chart:
 ```bash
