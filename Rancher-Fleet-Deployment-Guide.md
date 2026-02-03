@@ -6,7 +6,7 @@ This guide covers deploying IQGeo using Rancher Continuous Delivery (Fleet) for 
 - [Repository setup](#repository-setup)
 - [Deploy via Rancher UI](#deploy-via-rancher-ui)
 - [Deploy via GitRepo YAML](#deploy-via-gitrepo-yaml)
-- [Managing deployments](#managing-deployments)
+- [Manage deployments](#manage-deployments)
 - [Multi-environment setup](#multi-environment-setup)
 - [Troubleshooting](#troubleshooting)
 
@@ -15,7 +15,7 @@ This guide covers deploying IQGeo using Rancher Continuous Delivery (Fleet) for 
 - [Project configuration](https://github.com/IQGeo/utils-project-template/blob/master/README.md#configure-the-project) completed
 - [Kubernetes configuration](Kubernetes-Deployment-Guide#configuration-for-all-kubernetes-deployments) completed
 - Rancher Server with Fleet installed (pre-installed in Rancher 2.5+)
-- Kubernetes cluster(s) registered with Rancher
+- Kubernetes clusters registered with Rancher
 - Git repository containing your project
 - Container images built and pushed to registry (see [GitHub Actions Image Build Guide](GitHub-Actions-Image-Build-Guide))
 - Rancher cluster access with GitRepo creation permissions
@@ -35,7 +35,7 @@ your-project/
 │   └── fleet.yaml
 ```
 
-Create a values file for each environment you want to deploy to (for example, `values-dev.yaml`, `values-staging.yaml`, `values-prod.yaml`).
+Create a values file for each environment you want to deploy to, for example, `values-dev.yaml`, `values-staging.yaml`, `values-prod.yaml`.
 
 ### Step 2: Create fleet.yaml
 
@@ -61,7 +61,7 @@ targetCustomizations:
       - values-prod.yaml
 ```
 
-Add additional `targetCustomizations` entries for other environments (staging, dev) as needed.
+Add `targetCustomizations` entries for other environments (staging, dev) as needed.
 
 ### Step 3: Verify Helm values
 
@@ -88,7 +88,7 @@ Ensure your `deployment/values.yaml` and environment-specific values files are p
 1. Enter **Branch**: `main` (or your deployment branch).
 1. Configure **Authentication** (if using private repository):
    - HTTPS: Add username/password or token
-   - SSH: Add SSH private key
+   - SSH: Add SSH private key.
 1. Enter **Paths**: `deployment/fleet.yaml`.
 1. Select target clusters:
    - Click **Deploy to target clusters**.
@@ -97,19 +97,19 @@ Ensure your `deployment/values.yaml` and environment-specific values files are p
 
 ### Step 4: Monitor deployment
 
-1. View deployment status in **Git Repos** list.
-1. Click on the GitRepo name to see detailed status.
+1. View deployment status in the **Git Repos** list.
+1. Click the GitRepo name to see detailed status.
 1. Check individual cluster deployments.
 
-## Managing deployments
+## Manage deployments
 
 ### View deployment status
 
-**Via Rancher UI:**
+**Rancher UI:**
 - Navigate to **Continuous Delivery** → **Git Repos**.
 - Find your GitRepo and view status indicators.
 
-**Via kubectl:**
+**kubectl:**
 ```bash
 # List GitRepos
 kubectl get gitrepos -n fleet-local
@@ -136,10 +136,10 @@ Fleet automatically detects and deploys Git changes:
 
 ### Force sync
 
-**Via Rancher UI:**
-- Click the **Force Update** button on the GitRepo.
+**Rancher UI:**
+- Click **Force Update** on the GitRepo.
 
-**Via kubectl:**
+**kubectl:**
 ```bash
 kubectl annotate gitrepo iqgeo-platform -n fleet-local \
   field.cattle.io/force-update="$(date +%s)"
@@ -230,7 +230,7 @@ Test manually:
 helm pull oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform
 ```
 
-### Values not being applied
+### Values not applied
 
 Check values file paths in `fleet.yaml`:
 ```yaml

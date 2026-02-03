@@ -19,19 +19,19 @@ This guide covers setting up and using GitHub Actions to automatically build Doc
 ### Step 1: Configure Harbor registry access
 
 1. Get your Harbor CLI secret:
-   - Visit https://harbor.delivery.iqgeo.cloud
-   - Navigate to **User Profile** → **CLI secret**
-   - Copy your CLI secret (generate if needed)
+   - Visit https://harbor.delivery.iqgeo.cloud.
+   - Navigate to **User Profile** → **CLI secret**.
+   - Copy your CLI secret (generate if needed).
 
 2. Add GitHub secret:
-   - Go to your repository **Settings** → **Secrets and variables** → **Actions**
-   - Click **New repository secret**
-   - Add `registry_password` with your Harbor CLI secret
+   - Go to your repository **Settings** → **Secrets and variables** → **Actions**.
+   - Click **New repository secret**.
+   - Add `registry_password` with your Harbor CLI secret.
 
 ### Step 2: Configure repository variables
 
-1. Go to **Settings** → **Secrets and variables** → **Actions** → **Variables** tab
-1. Click **New repository variable**
+1. Go to **Settings** → **Secrets and variables** → **Actions** → **Variables** tab.
+1. Click **New repository variable**.
 1. Add the following:
 
    | Variable Name | Value | Notes |
@@ -54,7 +54,7 @@ This guide covers setting up and using GitHub Actions to automatically build Doc
    }
    ```
 
-2. Run the IQGeo Utils VS Code extension command **IQGeo Update Project from iqgeorc.jsonc** (right-click the `.iqgeorc.jsonc` file).
+2. Right-click the `.iqgeorc.jsonc` file and run the command **IQGeo Update Project from iqgeorc.jsonc**. If you don't see the command, make sure that the IQGeo Utils VS Code extension is installed.
 
 3. Verify `.github/workflows/build-deployment-images.yml` was updated:
    - `PROJECT_REGISTRY` matches your registry path
@@ -112,7 +112,7 @@ Check GitHub secrets and variables:
 
 ### Build failures
 
-Check build logs in the Actions tab for specific errors.
+Check build logs in the **Actions** tab for specific errors.
 
 Verify configuration:
 1. Platform version exists and base images are available
