@@ -83,7 +83,7 @@ global:
       enabled: true
       secretName: redis-credentials
       secretPasswordKey: password
-    handleOlderPlatformVersions: true  # For Platform < 7.4.10: generates Redis connection strings with embedded credentials instead of using Kubernetes secrets
+    handleOlderPlatformVersions: true  # For Platform < 7.4.10: generates Redis connection strings with embedded credentials
 ```
 
 **Migration:**
