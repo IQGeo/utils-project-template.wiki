@@ -51,7 +51,7 @@ Once configuration is complete, follow the steps for your deployment method:
 - [Command line (Helm and kubectl)](#command-line-helm-and-kubectl) - Standard Helm deployment using command-line interface (CLI) tools (described on this page)
 - [Minikube guide for testing deployments](Minikube-Setup-for-Testing-Deployments) - Local testing and development on Minikube
 - [Rancher UI deployment guide](Rancher-UI-Deployment-Guide) - Web-based deployment using Rancher interface
-- [Rancher Fleet deployment guide](Rancher-Fleet-Deployment-Guide) - GitOps-based continuous delivery using Rancher Fleet
+- [Rancher Fleet deployment guide](Rancher-Fleet-Deployment-Guide) - GitOps/infrastructure-as-code continuous delivery using Rancher Fleet
 
 ---
 

@@ -1,4 +1,4 @@
-This guide covers deploying IQGeo using Rancher Continuous Delivery (Fleet) for GitOps-based deployments.
+This guide covers deploying IQGeo using Rancher Continuous Delivery (Fleet) for GitOps/infrastructure-as-code deployments.
 
 ## Contents
 
