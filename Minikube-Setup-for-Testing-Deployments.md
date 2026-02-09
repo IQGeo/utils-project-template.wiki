@@ -56,26 +56,8 @@ minikube ssh -- docker images | grep iqgeo
 
 Use the example `values-minikube.yaml` file in the project template as a starting point (deployment/minikube). Ensure `global.dnsZone` is set to `iqgeo.localhost` in your values file.
 
-**Image Configuration for local development:**
-The Helm chart uses IQGeo's custom prefix-based image naming model. For locally built images on Minikube:
-- Set `global.imagePrefix` to your project identifier (for example, `myproject`).
-- **Omit `image.projectRegistry`** when using locally built images.
-- The chart will use unqualified image names (names without a registry path) that Minikube resolves from its local Docker daemon.
+Check the values of `global.imagePrefix`, `image.projectRegistry`, `image.projectRepository` and `image.tag`. The first three values are set when updating the project from `.iqgeorc.jsonc` and need to match the values used when building the images.
 
-**Example configuration:**
-```yaml
-global:
-  imagePrefix: myproject
-  domain: iqgeo.localhost
-
-image:
-  tag: "latest"
-  # Do NOT set projectRegistry for local Minikube images
-  # When projectRegistry is omitted, the prefix model generates unqualified names:
-  # iqgeo-myproject-appserver:latest (instead of registry/iqgeo-myproject-appserver:latest)
-```
-
-This allows Minikube's Docker daemon to find images built locally via `./deployment/build_images.sh`. When you move to production deployments, you'll add `image.projectRegistry` to point to your actual container registry. <!--Luis, please check this paragraph.-->
 
 ### Step 2: Set up the namespace
 
@@ -86,15 +68,16 @@ kubectl config set-context --current --namespace=default
 
 ### Step 3: Deploy the application
 
+Deploy development version with PostgreSQL and Keycloak subcharts
+
 ```bash
-# Deploy development version with PostgreSQL and Keycloak subcharts
 helm upgrade --install iqgeo oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform-dev --devel -f ./deployment/minikube/values-minikube.yaml
 ```
 
 ### Step 4: Enable ingress access
 
+Enable LoadBalancer support
 ```bash
-# Enable LoadBalancer support
 sudo minikube tunnel
 ```
 
