@@ -125,7 +125,7 @@ kubectl describe pod <pod-name>
 
 # Rebuild and reload images
 ./deployment/build_images.sh
-./deployment/minikube_image_load.sh
+./deployment/minikube/minikube_image_load.sh
 ```
 
 ### Debug pods
