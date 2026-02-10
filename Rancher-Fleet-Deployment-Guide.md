@@ -39,26 +39,26 @@ Create a values file for each environment you want to deploy to, for example, `v
 
 ### Step 2: Create fleet.yaml
 
-Create `deployment/fleet.yaml`:
+Create or verify `deployment/fleet.yaml`:
 
 ```yaml
-defaultNamespace: iqgeo-platform
+namespace: iqgeo
 
 helm:
-  repo: oci://harbor.delivery.iqgeo.cloud/helm
-  chart: iqgeo-platform
+  chart: oci://harbor.delivery.iqgeo.cloud/helm/iqgeo-platform-dev
+  #version: 3.0.2
   valuesFiles:
     - values.yaml
 
-targetCustomizations:
-- name: production
-  clusterSelector:
-    matchLabels:
-      env: production
-  helm:
-    valuesFiles:
-      - values.yaml
-      - values-prod.yaml
+# targetCustomizations:
+# - name: production
+#   clusterSelector:
+#     matchLabels:
+#       env: production
+#   helm:
+#     valuesFiles:
+#       - values.yaml
+#       - values-prod.yaml
 ```
 
 Add `targetCustomizations` entries for other environments (staging, dev) as needed.
@@ -83,13 +83,17 @@ Ensure your `deployment/values.yaml` and environment-specific values files are p
 
 1. Enter **Name**: `iqgeo-platform-deployment` (or your project name).
 1. Enter **Repository URL**:
-   - HTTPS: `https://github.com/your-org/your-project.git`
    - SSH: `git@github.com:your-org/your-project.git`
 1. Enter **Branch**: `main` (or your deployment branch).
-1. Configure **Authentication** (if using private repository):
-   - HTTPS: Add username/password or token
-   - SSH: Add SSH private key.
-1. Enter **Paths**: `deployment/fleet.yaml`.
+1. Configure **Git Authentication**, select "Create a SSH key secret":
+   - Create a SSH key pair for use with GitHub.
+   - Create a Deploy Key in GitHub for your repository with the public key.
+   - Set the public and private keys to create the secret in Rancher.
+1. Configure **Helm Authentication**:
+   - Select "Create a HTTP basic auth secret".
+   - Enter the Harbor registry credentials.
+1. Enter **Paths**: `deployment`.
+1. Click **Next**.
 1. Select target clusters:
    - Click **Deploy to target clusters**.
    - Choose clusters by labels (matching your `fleet.yaml` configuration).
