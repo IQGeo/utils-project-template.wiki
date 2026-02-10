@@ -19,6 +19,7 @@ This guide covers deploying IQGeo using Rancher Continuous Delivery (Fleet) for 
 - Git repository containing your project
 - Container images built and pushed to registry (see [GitHub Actions Image Build Guide](GitHub-Actions-Image-Build-Guide))
 - Rancher cluster access with GitRepo creation permissions
+- Target namespace created and required secrets in place (see [Step 1: Create namespace](Rancher-UI-Deployment-Guide#step-1-create-namespace) and [Step 2: Create required secrets](Rancher-UI-Deployment-Guide#step-2-create-required-secrets))
 
 ## Repository setup
 
@@ -93,10 +94,9 @@ Ensure your `deployment/values.yaml` and environment-specific values files are p
    - Select "Create a HTTP basic auth secret".
    - Enter the Harbor registry credentials.
 1. Enter **Paths**: `deployment`.
-1. Click **Next**.
-1. Select target clusters:
-   - Click **Deploy to target clusters**.
-   - Choose clusters by labels (matching your `fleet.yaml` configuration).
+1. Click **Next** to go to Step 2.
+1. Under **Deploy With**:
+   - Enter the **Target namespace**.
 1. Click **Create**.
 
 ### Step 4: Monitor deployment
@@ -219,6 +219,13 @@ View deployment logs:
 kubectl get pods -n fleet-local
 kubectl logs <fleet-agent-pod> -n fleet-local
 ```
+
+View deployment logs in Rancher UI:
+1. In Rancher, go to **Cluster Explorer** for the target cluster.
+1. Select the **fleet-local** namespace.
+1. Go to **Workloads → Pods**.
+1. Open the `fleet-agent` pod and click **View Logs**.
+1. For application logs, switch to your deployment namespace and open the `appserver` pod logs.
 
 ### Helm chart not found
 
