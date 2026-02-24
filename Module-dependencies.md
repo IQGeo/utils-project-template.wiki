@@ -3,7 +3,10 @@ Module dependencies
 
 | Module                      | Version | Dependency     | Dependency Version |
 |-----------------------------|---------|----------------|--------------------|
-| comms                       | 3.5     | platform       | >=7.3              |
+| comms                       | 3.6     | platform       | 7.4                |
+|                             |         | construction_print| 1.0              |                    
+|                             |         | comms_inside_plant| 3.6             |
+|                             | 3.5     | platform       | >=7.3              |
 |                             | 3.4     | platform       | >=7.3              |
 |                             | 3.3     | platform       | >=7.2              |
 |                             | 3.2     | platform       | >=7.1              |
