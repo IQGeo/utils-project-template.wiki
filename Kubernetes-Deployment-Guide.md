@@ -77,7 +77,7 @@ Create Kubernetes secrets for:
 - **Container registry access** (`container-registry`)—for pulling images 
 - **Database credentials** (`db-credentials`)—for database connection
 - **OIDC client secret** (`oidc-client-secret`)—if OIDC authentication is enabled
-- **External (cloud) file storage:**
+- **External (cloud) file storage:**—if using external file storage, Enterprise customers must create secrets for their storage providers. The secrets have a different structure that depends on the provider. See the [Setup examples](#setup-examples) section for details about each provider's format.
   - `platform-s3-credentials`—for Amazon S3 
   - `platform-azure-credentials`—for Microsoft Azure
   - `platform-gcp-bucket-credentials`—for Google Cloud Platform (GCP)
