@@ -77,6 +77,10 @@ Create Kubernetes secrets for:
 - **Container registry access** (`container-registry`)—for pulling images 
 - **Database credentials** (`db-credentials`)—for database connection
 - **OIDC client secret** (`oidc-client-secret`)—if OIDC authentication is enabled
+- **External (cloud) file storage:**
+  - `platform-s3-credentials`—for Amazon S3 
+  - `platform-azure-credentials`—for Microsoft Azure
+  - `platform-gcp-bucket-credentials`—for Google Cloud Platform (GCP)
 
 **Setup examples:**
 ```bash
@@ -94,6 +98,24 @@ kubectl create secret generic db-credentials \
 # OIDC client secret
 kubectl create secret generic oidc-client-secret \
   --from-literal=oidc-client-secret=<your-oidc-client-secret>
+
+# S3 cloud storage secret
+kubectl create secret generic platform-s3-credentials
+  --from-literal=AWS_S3_BUCKET_NAME=my-bucket \
+  --from-literal=AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE \
+  --from-literal=AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY \
+  --from-literal=AWS_DEFAULT_REGION=us-east-1
+
+# Azure cloud storage secret
+kubectl create secret generic platform-azure-credentials \
+  --from-literal=AZURE_STORAGE_ACCOUNT=myaccount \
+  --from-literal=AZURE_STORAGE_ACCESS_KEY=myaccesskey \
+  --from-literal=AZURE_STORAGE_CONTAINER_NAME=mycontainer
+
+# GCP cloud storage secret
+kubectl create secret generic platform-gcp-bucket-credentials \
+  --from-file=CREDENTIALS_JSON=/path/to/service-account-key.json
+
 ```
 
 ### Step 3: Deploy the application
