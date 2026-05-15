@@ -79,8 +79,8 @@ Create Kubernetes secrets for:
 - **OIDC client secret** (`oidc-client-secret`)—if OIDC authentication is enabled
 - **External (cloud) file storage:**—if using external file storage, Enterprise customers must create secrets for their storage providers. The secrets have a different structure that depends on the provider. See the [Setup examples](#setup-examples) section for details about each provider's format.
   - `platform-s3-credentials`—for Amazon S3 
-  - `platform-azure-credentials`—for Microsoft Azure
   - `platform-gcp-bucket-credentials`—for Google Cloud Platform (GCP)
+  - `platform-azure-credentials`—for Microsoft Azure (**Available for early access/evaluation only**)
 
 **Setup examples:**
 ```bash
@@ -106,15 +106,17 @@ kubectl create secret generic platform-s3-credentials
   --from-literal=AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY \
   --from-literal=AWS_DEFAULT_REGION=us-east-1
 
-# Azure cloud storage secret
+# GCP cloud storage secret
+kubectl create secret generic platform-gcp-bucket-credentials \
+  --from-file=CREDENTIALS_JSON=/path/to/service-account-key.json
+
+# Azure cloud storage secret (Available for early access/evaluation only)
 kubectl create secret generic platform-azure-credentials \
   --from-literal=AZURE_STORAGE_ACCOUNT=myaccount \
   --from-literal=AZURE_STORAGE_ACCESS_KEY=myaccesskey \
   --from-literal=AZURE_STORAGE_CONTAINER_NAME=mycontainer
 
-# GCP cloud storage secret
-kubectl create secret generic platform-gcp-bucket-credentials \
-  --from-file=CREDENTIALS_JSON=/path/to/service-account-key.json
+
 
 ```
 
