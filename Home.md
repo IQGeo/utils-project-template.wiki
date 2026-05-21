@@ -29,8 +29,6 @@ This guide describes the steps common to all deployments. It also explains how t
 ## Kubernetes Deployment Guides
 For deploying the IQGeo Platform on Kubernetes:
 * [Kubernetes Deployment Guide](Kubernetes-Deployment-Guide) - Main deployment guide with configuration and CLI deployment
-* [OpenBao Subchart Deployment Guide](OpenBao-Subchart-Deployment-Guide) - Deploy OpenBao bundled with IQGeo as a Helm subchart (dev, AWS KMS prod, Shamir prod)
-* [Standalone OpenBao Deployment](https://github.com/IQGeo/utils-helm-iqgeo-openbao#readme) - Deploy a standalone OpenBao cluster (dev + AWS KMS production examples in [`examples/`](https://github.com/IQGeo/utils-helm-iqgeo-openbao/tree/main/examples))
 * [Minikube Setup for Testing](Minikube-Setup-for-Testing-Deployments) - Local testing and development setup
 * [Rancher UI Deployment Guide](Rancher-UI-Deployment-Guide) - Web-based deployment using Rancher interface
 
@@ -47,6 +45,9 @@ For details on module dependencies and versions, follow the instructions in the 
 ## Module deployments
 For details on modules with extra instructions, follow the documents below:
 * [PIA Interface](Module-Deployments-PIA-Interface)
+* Orchestration Manager
+  * [OpenBao Subchart Deployment Guide](OpenBao-Subchart-Deployment-Guide) - Deploy OpenBao bundled with IQGeo as a Helm subchart (dev, AWS KMS prod, Shamir prod)
+  * [Standalone OpenBao Deployment](https://github.com/IQGeo/utils-helm-iqgeo-openbao#readme) - Deploy a standalone OpenBao cluster (dev + AWS KMS production examples in [`examples/`](https://github.com/IQGeo/utils-helm-iqgeo-openbao/tree/main/examples))
 
 ## Additional Development Workflows
 For details on additional development workflows, see the following document:
