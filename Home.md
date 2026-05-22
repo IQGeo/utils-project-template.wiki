@@ -14,12 +14,16 @@ It includes the following:
     -   Kubernetes Helm deployment guides
 
 ## Contents
-- [Deployment Guide](#deployment-guide)
-- [Kubernetes Deployment Guides](#kubernetes-deployment-guides)
-- [Containers on Windows](#containers-on-windows)
-- [Module dependencies](#module-dependencies)
-- [Module deployments](#module-deployments)
-- [Additional Development Workflows](#additional-development-workflows)
+- [Template repo for an IQGeo project/product/module](#template-repo-for-an-iqgeo-projectproductmodule)
+  - [Contents](#contents)
+  - [Deployment Guide](#deployment-guide)
+  - [Kubernetes Deployment Guides](#kubernetes-deployment-guides)
+  - [Containers on Windows](#containers-on-windows)
+  - [Module dependencies](#module-dependencies)
+  - [Module deployments](#module-deployments)
+  - [Additional Development Workflows](#additional-development-workflows)
+  - [Key Concepts](#key-concepts)
+    - [Image Prefix Model (IQGeo v3.0+ Custom Pattern)](#image-prefix-model-iqgeo-v30-custom-pattern)
 
 ## Deployment Guide
 This guide describes the steps common to all deployments. It also explains how to build Docker images and use Docker Compose for local development and testing. 
@@ -45,6 +49,8 @@ For details on module dependencies and versions, follow the instructions in the 
 ## Module deployments
 For details on modules with extra instructions, follow the documents below:
 * [PIA Interface](Module-Deployments-PIA-Interface)
+* Notification Manager
+  * [Centrifugo Deployment Guide](Centrifugo-Deployment-Guide) - Deploy Centrifugo real-time messaging alongside the IQGeo Platform (external/standalone for production, internal subchart for dev/staging)
 * Orchestration Manager
   * [OpenBao Subchart Deployment Guide](OpenBao-Subchart-Deployment-Guide) - Deploy OpenBao bundled with IQGeo as a Helm subchart (dev, AWS KMS prod, Shamir prod)
   * [Standalone OpenBao Deployment](https://github.com/IQGeo/utils-helm-iqgeo-openbao#readme) - Deploy a standalone OpenBao cluster (dev + AWS KMS production examples in [`examples/`](https://github.com/IQGeo/utils-helm-iqgeo-openbao/tree/main/examples))
