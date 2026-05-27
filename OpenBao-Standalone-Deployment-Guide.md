@@ -1,5 +1,3 @@
-# OpenBao Standalone Deployment Guide
-
 This guide covers deploying **OpenBao as a standalone server** in its own
 Kubernetes namespace, with one or more IQGeo tenant namespaces authenticating
 to it via Kubernetes auth. This is the recommended production topology when
