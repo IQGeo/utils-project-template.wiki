@@ -287,9 +287,6 @@ openbao:
   # Name of the k8s Secret (in the tenant namespace) containing the OpenBao
   # CA certificate. Used by the remove-tenant hook to trust the server TLS.
   tlsSecret: "openbao-ca"
-
-openbao-server:
-  enabled: false
 ```
 
 **How values are derived and how they align with the OpenBao server chart:**
