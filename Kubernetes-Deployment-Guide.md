@@ -77,8 +77,12 @@ Create Kubernetes secrets for:
 - **Container registry access** (`container-registry`)—for pulling images 
 - **Database credentials** (`db-credentials`)—for database connection
 - **OIDC client secret** (`oidc-client-secret`)—if OIDC authentication is enabled
+- **External (cloud) file storage:**—(Platform versions 7.5 and later) If using external file storage, Enterprise customers must create secrets for their storage providers. The secrets have a different structure that depends on the provider. See the [Setup examples](#setup-examples) section for details about each provider's format.
+  - `platform-s3-credentials`—for Amazon S3 
+  - `platform-gcp-bucket-credentials`—for Google Cloud Platform (GCP)
+  - `platform-azure-credentials`—for Microsoft Azure (**Available for early access/evaluation only**)
 
-**Setup examples:**
+#### Setup examples
 ```bash
 # Container registry access
 kubectl create secret docker-registry container-registry \
@@ -94,6 +98,26 @@ kubectl create secret generic db-credentials \
 # OIDC client secret
 kubectl create secret generic oidc-client-secret \
   --from-literal=oidc-client-secret=<your-oidc-client-secret>
+
+# S3 cloud storage secret (Platform versions 7.5 and later)
+kubectl create secret generic platform-s3-credentials
+  --from-literal=AWS_S3_BUCKET_NAME=my-bucket \
+  --from-literal=AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE \
+  --from-literal=AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY \
+  --from-literal=AWS_DEFAULT_REGION=us-east-1
+
+# GCP cloud storage secret (Platform versions 7.5 and later)
+kubectl create secret generic platform-gcp-bucket-credentials \
+  --from-file=CREDENTIALS_JSON=/path/to/service-account-key.json
+
+# Azure cloud storage secret (Platform version 7.5, available for early access/evaluation only)
+kubectl create secret generic platform-azure-credentials \
+  --from-literal=AZURE_STORAGE_ACCOUNT=myaccount \
+  --from-literal=AZURE_STORAGE_ACCESS_KEY=myaccesskey \
+  --from-literal=AZURE_STORAGE_CONTAINER_NAME=mycontainer
+
+
+
 ```
 
 ### Step 3: Deploy the application
