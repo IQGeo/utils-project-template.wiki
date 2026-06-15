@@ -80,7 +80,7 @@ Create Kubernetes secrets for:
 - **External (cloud) file storage:**—(Platform versions 7.5 and later) If using external file storage, Enterprise customers must create secrets for their storage providers. The secrets have a different structure that depends on the provider. See the [Setup examples](#setup-examples) section for details about each provider's format.
   - `platform-s3-credentials`—for Amazon S3 
   - `platform-gcp-bucket-credentials`—for Google Cloud Platform (GCP)
-  - `platform-azure-credentials`—for Microsoft Azure (**Available for early access/evaluation only**)
+  - `platform-azure-credentials`—for Microsoft Azure
 
 #### Setup examples
 ```bash
@@ -110,7 +110,7 @@ kubectl create secret generic platform-s3-credentials
 kubectl create secret generic platform-gcp-bucket-credentials \
   --from-file=CREDENTIALS_JSON=/path/to/service-account-key.json
 
-# Azure cloud storage secret (Platform version 7.5, available for early access/evaluation only)
+# Azure cloud storage secret (Platform versions 7.5 and later)
 kubectl create secret generic platform-azure-credentials \
   --from-literal=AZURE_STORAGE_ACCOUNT=myaccount \
   --from-literal=AZURE_STORAGE_ACCESS_KEY=myaccesskey \
