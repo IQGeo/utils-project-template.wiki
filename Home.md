@@ -55,6 +55,10 @@ For details on modules with extra instructions, follow the documents below:
   * [OpenBao Subchart Deployment Guide](OpenBao-Subchart-Deployment-Guide) - Deploy OpenBao bundled with IQGeo as a Helm subchart (dev, AWS KMS prod, Shamir prod)
   * [Standalone OpenBao Deployment](https://github.com/IQGeo/utils-helm-iqgeo-openbao#readme) - Deploy a standalone OpenBao cluster (dev + AWS KMS production examples in [`examples/`](https://github.com/IQGeo/utils-helm-iqgeo-openbao/tree/main/examples))
 
+## Copilot CLI
+For setting up GitHub Copilot CLI authentication in the dev container:
+* [Copilot CLI Setup](Copilot-CLI-Setup) - Generate a fine-grained PAT and configure the dev container
+
 ## Additional Development Workflows
 For details on additional development workflows, see the following document:
 * [Additional Development Workflows](Additional-Development-Workflows)
