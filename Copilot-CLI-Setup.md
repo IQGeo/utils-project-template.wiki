@@ -53,21 +53,3 @@ gh copilot --version
 ```
 
 If the token is valid you should see the Copilot CLI version without any authentication errors.
-
-## Token Rotation
-
-Fine-grained PATs expire. When your token expires:
-1. Generate a new token following the steps above
-2. Update `COPILOT_GITHUB_TOKEN` in your `.devcontainer/.env`
-3. Rebuild the dev container
-
-## Troubleshooting
-
-**`COPILOT_GITHUB_TOKEN` is not set or empty**  
-Ensure your `.devcontainer/.env` file exists and contains the token. The `.env.example` file shows the expected format.
-
-**Authentication errors inside the container**  
-Verify the token has not expired and that the *Copilot requests (Read-only)* permission is set under **User permissions** (not repository permissions).
-
-**No Copilot subscription**  
-The token will be valid but Copilot CLI requests will fail. Ensure your GitHub account has an active Copilot subscription at https://github.com/settings/copilot.
