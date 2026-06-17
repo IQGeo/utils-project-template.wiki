@@ -1,5 +1,3 @@
-# Copilot CLI Setup
-
 GitHub Copilot CLI is integrated into the IQGeo dev container, providing AI-assisted development directly in your terminal. To authenticate, you need a GitHub Personal Access Token (PAT) with the minimum required permissions.
 
 ## Prerequisites
