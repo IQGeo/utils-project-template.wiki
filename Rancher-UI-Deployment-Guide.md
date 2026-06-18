@@ -102,7 +102,7 @@ In Rancher, navigate to your namespace and go to **Storage** → **Secrets**.
 
 ### How to store your configuration
 
-Keep your environment-specific values in the Git repository so it is under version control:
+Keep your environment-specific values in the Git repository so they are under version control:
 ```
 deployment/
 ├── values-prod.yaml
