@@ -54,6 +54,7 @@ For details on modules with extra instructions, follow the documents below:
 * Orchestration Manager
   * [OpenBao Subchart Deployment Guide](OpenBao-Subchart-Deployment-Guide) - Deploy OpenBao bundled with IQGeo as a Helm subchart (dev, AWS KMS prod, Shamir prod)
   * [Standalone OpenBao Deployment](https://github.com/IQGeo/utils-helm-iqgeo-openbao#readme) - Deploy a standalone OpenBao cluster (dev + AWS KMS production examples in [`examples/`](https://github.com/IQGeo/utils-helm-iqgeo-openbao/tree/main/examples))
+  * [Temporal On-Prem Deployment Guide](Temporal-On-Prem-Deployment-Guide) - Deploy the Temporal stack (server, tenant-controller, om-worker) on-prem in a single cluster with internal services and native Kubernetes auth
 
 ## Copilot CLI
 For setting up GitHub Copilot CLI authentication in the dev container:
