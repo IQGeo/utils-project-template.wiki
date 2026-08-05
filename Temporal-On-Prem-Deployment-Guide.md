@@ -13,7 +13,7 @@ internal Kubernetes services — no public ingress, no cross-cluster JWT.
 
 The charts live in
 [`utils-helm-iqgeo-temporal`](https://github.com/IQGeo/utils-helm-iqgeo-temporal)
-(`charts/temporal`, `charts/tenant-controller`, `charts/om-worker`). The
+(`charts/temporal`, `charts/temporal-tenant-controller`, `charts/temporal-om-worker`). The
 authoritative cross-cluster production reference is
 `devops-WFM-43-dependencies-development/deploys/xc-isolated/`; this guide is the
 **on-prem (same-cluster)** counterpart of that reference.
@@ -108,7 +108,7 @@ On-prem is appropriate when:
 |-------------|--------|
 | Kubernetes | v1.24+ |
 | Helm | v3.12+ |
-| `utils-helm-iqgeo-temporal` charts | Checked out locally (`charts/temporal`, `charts/tenant-controller`, `charts/om-worker`) |
+| `utils-helm-iqgeo-temporal` charts | Checked out locally (`charts/temporal`, `charts/temporal-tenant-controller`, `charts/temporal-om-worker`) |
 | OpenBao | Deployed on-prem first — see [OpenBao Standalone Deployment Guide](OpenBao-Standalone-Deployment-Guide) |
 | vault-agent injector | Installed (ships with the openbao-server chart) for om-worker sidecar injection |
 | PostgreSQL | `temporal` + `temporal_visibility` stores, plus per-tenant `iqgeo_*` databases |
@@ -230,10 +230,10 @@ Temporal namespaces and OpenBao tenant namespaces.
 ```bash
 kubectl create namespace tenant-controller-system
 
-helm upgrade --install tenant-controller ./charts/tenant-controller \
+helm upgrade --install tenant-controller ./charts/temporal-tenant-controller \
   --namespace tenant-controller-system \
   --wait --timeout 600s \
-  -f examples/cross-cluster/tenant-controller.yaml \
+  -f examples/cross-cluster/temporal-tenant-controller.yaml \
   --set temporal.address=temporal-frontend.temporal-system.svc.cluster.local:7233 \
   --set temporal.tls=false \
   --set tenantPlumbing.cohortNamespace=temporal-system \
@@ -296,7 +296,7 @@ ServiceAccount token** and to Temporal with an in-cluster SA token (audience
 
 ### om-worker values reference
 
-Full file: `examples/same-cluster/om-worker.yaml`.
+Full file: `examples/same-cluster/temporal-om-worker.yaml`.
 
 ```yaml
 # om-worker-on-prem-values.yaml
@@ -336,10 +336,10 @@ kubectl create namespace "$NAMESPACE"
 kubectl label namespace "$NAMESPACE" \
   openbao-agent-injection=enabled --overwrite
 
-helm upgrade --install om-worker ./charts/om-worker \
+helm upgrade --install om-worker ./charts/temporal-om-worker \
   --namespace "$NAMESPACE" \
   --wait --timeout 600s \
-  -f examples/same-cluster/om-worker.yaml \
+  -f examples/same-cluster/temporal-om-worker.yaml \
   --set database.host="$DB_HOST" \
   --set database.name=iqgeo_acme_dev
 ```
@@ -349,7 +349,7 @@ helm upgrade --install om-worker ./charts/om-worker \
 ```bash
 # om-worker pod should be 2/2 (worker + vault-agent sidecar)
 kubectl -n "$NAMESPACE" get pods
-kubectl -n "$NAMESPACE" logs -l app.kubernetes.io/name=om-worker -c worker
+kubectl -n "$NAMESPACE" logs -l app.kubernetes.io/name=temporal-om-worker -c worker
 kubectl -n "$NAMESPACE" logs <pod> -c vault-agent
 ```
 
