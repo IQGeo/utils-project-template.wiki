@@ -391,6 +391,23 @@ retention must be honoured:
 > Temporal retention. Deleting the key first makes retained history permanently
 > undecryptable.
 
+### Removal verification checklist
+
+| ✓ | Item |
+|---|------|
+| ☐ | temporal-om-worker uninstalled on the client cluster (no `temporal-om-worker` pods in `<slug>`) |
+| ☐ | `kubectl get tenant <slug>` returns NotFound (finalizer completed) |
+| ☐ | Temporal namespace removed/archived (`temporal operator namespace describe <slug>` gone or in retention) |
+| ☐ | OpenBao child namespace `<cluster>-<ns>` removed (or intentionally retained per policy) |
+| ☐ | Per-tenant encryption key removed **only after** history retention elapsed (else lingering history is undecryptable) |
+| ☐ | Cluster-level trust (OpenBao auth mount, Temporal JWKS) **left intact** (other tenants depend on it) |
+| ☐ | No orphaned K8s resources in `<slug>` namespace (SA, quota, networkpolicy) |
+
+> **Encryption-key ordering caveat:** if you must support post-deletion audit or
+> replay of the tenant's historical workflows, retain the encryption key until
+> that data has aged out of Temporal retention. Deleting the key first makes the
+> retained history permanently undecryptable.
+
 ---
 
 ## Quick Reference: Cluster vs. Tenant
