@@ -5,7 +5,7 @@ Module dependencies
 |-----------------------------|---------|----------------|--------------------|
 | comms                       | 3.7     | platform       | >=7.5              |
 |                             |         | comms_inside_plant| 3.7             |
-|                             |         | construction_print| 1.0             |
+|                             |         | construction_print| >=1.1             |
 |                             |         | markup         | 1.0                |
 |                             | 3.6     | platform       | >=7.4              |
 |                             |         | construction_print| 1.0             |                    
