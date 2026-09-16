@@ -3,11 +3,11 @@ Module dependencies
 
 | Module                      | Version | Dependency     | Dependency Version |
 |-----------------------------|---------|----------------|--------------------|
-| comms                       | 3.7 (unreleased)     | platform       | >=7.5              |
+| comms                       | 3.7     | platform       | >=7.5              |
 |                             |         | comms_inside_plant| 3.7             |
 |                             |         | construction_print| 1.0             |
 |                             |         | markup         | 1.0                |
-|                             | 3.6     | platform       | 7.4                |
+|                             | 3.6     | platform       | >=7.4              |
 |                             |         | construction_print| 1.0             |                    
 |                             |         | comms_inside_plant| 3.6             |
 |                             | 3.5     | platform       | >=7.3              |
