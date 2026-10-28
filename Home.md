@@ -19,6 +19,7 @@ It includes the following:
   - [Deployment Guide](#deployment-guide)
   - [Kubernetes Deployment Guides](#kubernetes-deployment-guides)
   - [Containers on Windows](#containers-on-windows)
+  - [Dev Container Troubleshooting](#dev-container-troubleshooting)
   - [Module dependencies](#module-dependencies)
   - [Module deployments](#module-deployments)
   - [Additional Development Workflows](#additional-development-workflows)
@@ -40,6 +41,10 @@ For deploying the IQGeo Platform on Kubernetes:
 ## Containers on Windows
 For details on developing with containers on Windows, follow the instructions in the following document:
 [Developing with Containers on Windows](Developing-with-containers-on-Windows)
+
+## Dev Container Troubleshooting
+For known issues when building or starting the dev containers, and their workarounds, see the following document:
+[Dev Container Troubleshooting](Dev-Container-Troubleshooting)
 
 
 ## Module dependencies
