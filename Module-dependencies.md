@@ -22,7 +22,8 @@ Module dependencies
 |                             |         | platform       | >=7.2              |
 |                             | 1.3     | comms          | 3.2                |
 |                             | 1.2     | comms          | 3.2                |
-| electric                    | 2.8     | platform       | >=7.3              |
+| electric                    | 2.9     | platform       | >=7.5              |
+|                             | 2.8     | platform       | >=7.3              |
 |                             | 2.7     | platform       | >=7.3              |
 |                             | 2.6     | platform       | >=7.2              |
 |                             | 2.5     | platform       | >=7.2              |
